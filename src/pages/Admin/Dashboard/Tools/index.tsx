@@ -1,0 +1,243 @@
+import React from 'react'
+import FooterDashboard from '../../../../components/FooterDashboard'
+import { ws } from '../../../../functions/ws'
+import { ActionCreators } from 'mondvision-common'
+import { Container } from '../../../../styles/modules/form'
+import { Button, Form, Input } from 'antd'
+import { FormattedMessage } from 'react-intl'
+
+const AdminTools: React.FC = () => {
+
+	const sendTempAccess = async (): Promise<void> => {
+		const row = (await form.validateFields())
+		ws.send(ActionCreators.Admin.temporaryAccess(row.email))
+		form.resetFields()
+		form2.resetFields()
+		form3.resetFields()
+		form4.resetFields()
+		form5.resetFields()
+	}
+	const defineBroker = async (): Promise<void> => {
+		const row = (await form2.validateFields())
+		ws.send(ActionCreators.Admin.defineBroker(row.email, row.inviteCode))
+		form.resetFields()
+		form2.resetFields()
+		form3.resetFields()
+		form4.resetFields()
+		form5.resetFields()
+	}
+	const undefineBroker = async (): Promise<void> => {
+		const row = (await form3.validateFields())
+		ws.send(ActionCreators.Admin.undefineBroker(row.email))
+		form.resetFields()
+		form2.resetFields()
+		form3.resetFields()
+		form4.resetFields()
+		form5.resetFields()
+	}
+
+	const processBrokerWithdraw = async (): Promise<void> => {
+		const row = (await form4.validateFields())
+		ws.send(ActionCreators.Admin.processBrokerWithdraw(row.paymentId, row.hash, row.transactionFee))
+		form.resetFields()
+		form2.resetFields()
+		form3.resetFields()
+		form4.resetFields()
+		form5.resetFields()
+	}
+
+	const releaseAnnuity = async (): Promise<void> => {
+		const row = (await form5.validateFields())
+		ws.send(ActionCreators.Admin.annuityFree(row.email))
+		form.resetFields()
+		form2.resetFields()
+		form3.resetFields()
+		form4.resetFields()
+		form5.resetFields()
+	}
+
+	const [form] = Form.useForm()
+	const [form2] = Form.useForm()
+	const [form3] = Form.useForm()
+	const [form4] = Form.useForm()
+	const [form5] = Form.useForm()
+
+	return (
+		<>
+			<div className='main-content'>
+				<div className='page-content'>
+					<div className='row'>
+						<div className='col-12'>
+							<div className='page-title-box d-flex align-items-center justify-content-between'>
+								<h4 className='page-title mb-0 font-size-18'><FormattedMessage id='Tools' /></h4>
+								<div className='page-title-right'>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='TemporarilyLiberateUser' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form}
+											onFinish={sendTempAccess}
+											initialValues={{ email: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='email' label={<FormattedMessage id='Email' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonTempAccess' htmlType='submit'>
+														<FormattedMessage id='Liberate' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='DefineBroker' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form2}
+											onFinish={defineBroker}
+											initialValues={{ email: '', inviteCode: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='email' label={<FormattedMessage id='Email' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item className='form-group' name='inviteCode' label={<FormattedMessage id='InviteCode' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonDefineBroker' htmlType='submit'>
+														<FormattedMessage id='DefineBroker' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='UndefineBroker' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form3}
+											onFinish={undefineBroker}
+											initialValues={{ email: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='email' label={<FormattedMessage id='Email' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonUndefineBroker' htmlType='submit'>
+														<FormattedMessage id='UndefineBroker' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='ProcessBrokerWithdraw' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form4}
+											onFinish={processBrokerWithdraw}
+											initialValues={{ email: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='paymentId' label='Payment Id' rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item className='form-group' name='hash' label='Hash' rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item className='form-group' name='transactionFee' label={<FormattedMessage id='TransactionFee' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonProcessBrokerWithdraw' htmlType='submit'>
+														<FormattedMessage id='ProcessBrokerWithdraw' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='ReleaseAnnuity' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form5}
+											onFinish={releaseAnnuity}
+											initialValues={{ email: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='email' label={<FormattedMessage id='Email' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonReleaseAnnuity' htmlType='submit'>
+														<FormattedMessage id='ReleaseAnnuity' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='d-none d-block d-lg-none mt-5'>
+						<div className='row'>
+							<div className='col'>
+								<FooterDashboard />
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className='d-none d-lg-block'>
+					<FooterDashboard />
+				</div>
+			</div>
+		</>
+	)
+}
+
+export default AdminTools

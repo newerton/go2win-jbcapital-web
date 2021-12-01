@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta content="Mond Vision - Cryptocurrency Autotrader" name="description" />
+        <meta content="Mond Vision Bot" name="author" />
+        <!-- <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" /> -->
+
+        <!-- <link rel="stylesheet" href="%PUBLIC_URL%/bootstrap.min.css" /> -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+        <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+        <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+        <link href="%PUBLIC_URL%/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css" />
+        <link href="%PUBLIC_URL%/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+        <link href="%PUBLIC_URL%/css/icons.css" rel="stylesheet" type="text/css" />
+        <link href="%PUBLIC_URL%/css/app.css" id="app-style" rel="stylesheet" type="text/css" />
+
+        <title>Mond Vision</title>
+
+        <script>
+            !function (f, b, e, v, n, t, s) {
+                if (f.fbq) return; n = f.fbq = function () {
+                    n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+                n.queue = []; t = b.createElement(e); t.async = !0;
+                t.src = v; s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window, document, 'script',
+                'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '433962971498117');
+            fbq('track', 'PageView');
+        </script>
+        <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=433962971498117&ev=PageView&noscript=1" /></noscript>
+        <!-- End Facebook Pixel Code -->
+        
+    </head>
+
+    <body data-layout='detached' data-topbar='colored'>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        <script
+            src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+            crossorigin="anonymous"
+        ></script>
+        <script src="%PUBLIC_URL%/css/bootstrap.bundle.min.js"></script>
+        
+        <!-- JAVASCRIPT -->
+        <script src="%PUBLIC_URL%/libs/jquery/jquery.min.js"></script>
+        <script src="%PUBLIC_URL%/libs/metismenu/metisMenu.min.js"></script>
+        <script src="%PUBLIC_URL%/libs/simplebar/simplebar.min.js"></script>
+        <script src="%PUBLIC_URL%/libs/node-waves/waves.min.js"></script>
+        
+        <!-- apexcharts -->
+        <!-- <script src="%PUBLIC_URL%/libs/apexcharts/apexcharts.min.js"></script> -->
+        
+        <!-- jquery.vectormap map -->
+        <script src="%PUBLIC_URL%/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js"></script>
+        <script src="%PUBLIC_URL%/libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-us-merc-en.js"></script>
+        
+        <script src="%PUBLIC_URL%/libs/js/pages/dashboard.init.js"></script>
+        
+        <!-- <script src="%PUBLIC_URL%/libs/apexcharts/apexcharts.min.js"></script> -->
+        
+        <!-- apexcharts init -->
+        <!-- <script src="%PUBLIC_URL%/libs/js/pages/apexcharts.init.js"></script> -->
+        
+        
+        <script src="%PUBLIC_URL%/libs/js/app.js"></script>
+    </body>
+</html>
