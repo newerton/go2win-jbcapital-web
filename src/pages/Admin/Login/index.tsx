@@ -96,7 +96,7 @@ const AdminLogin: React.FC = () => {
 													<Input className='form-control' style={{ border: '1px solid #ced4da', borderRadius: '.25rem' }} />
 												</Form.Item>
 												<Form.Item className='mt-4'>
-													<Button className='btn btn-primary btn-block waves-effect waves-light' id='buttonRegister' htmlType='submit'>
+													<Button className='btn btn-dark btn-block waves-effect waves-light' id='buttonRegister' htmlType='submit'>
 														<FormattedMessage id='LoginAdmin' />
 													</Button>
 												</Form.Item>

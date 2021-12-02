@@ -139,7 +139,7 @@ const Profile: React.FC = () => {
 												</Form.Item>
 												<Form.Item>
 													<Container>
-														<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonSend' htmlType='submit'>
+														<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonSend' htmlType='submit'>
 															Update
 														</Button>
 													</Container>
@@ -194,7 +194,7 @@ const Profile: React.FC = () => {
 													</Form.Item>
 													<Form.Item>
 														<Container>
-															<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonSend' htmlType='submit'>
+															<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonSend' htmlType='submit'>
 																Enable
 															</Button>
 														</Container>
@@ -228,7 +228,7 @@ const Profile: React.FC = () => {
 													</Form.Item>
 													<Form.Item>
 														<Container>
-															<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonSend' htmlType='submit'>
+															<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonSend' htmlType='submit'>
 																Disable
 															</Button>
 														</Container>

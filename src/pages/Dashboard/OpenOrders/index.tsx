@@ -81,7 +81,7 @@ const OpenOrders: React.FC = () => {
 																			render={(text, record: any) => (
 																				<>
 																					<Container>
-																						<Button onClick={() => setId(record.orderId)} className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister' htmlType='submit'>
+																						<Button onClick={() => setId(record.orderId)} className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister' htmlType='submit'>
 																							{<FormattedMessage id='Cancel' />}
 																						</Button>
 																					</Container>
@@ -108,7 +108,7 @@ const OpenOrders: React.FC = () => {
 																</Form.Item>
 																<Form.Item>
 																	<Container>
-																		<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister' htmlType='submit'>
+																		<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister' htmlType='submit'>
 																			<FormattedMessage id='CancelOrder' />
 																		</Button>
 																	</Container>

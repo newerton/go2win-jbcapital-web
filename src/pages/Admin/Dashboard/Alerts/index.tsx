@@ -66,7 +66,7 @@ const AlertsAdmin: React.FC = () => {
 																<Button onClick={() => {
 																	markRead(a.alertId)
 																	document.getElementById(a.alertId)?.classList.add('d-none')
-																	}} className='btn btn-primary btn-block waves-effect mt-2 waves-light' id={a.alertId} htmlType='submit'>
+																	}} className='btn btn-dark btn-block waves-effect mt-2 waves-light' id={a.alertId} htmlType='submit'>
 																	<FormattedMessage id='MarkAsRead' />
 																</Button>
 															</Container>

@@ -79,7 +79,7 @@ const CreatePassword: React.FC = () => {
 													<Input.Password id='passInput' className='form-control' style={{ border: '1px solid #ced4da', borderRadius: '.25rem' }} />
 												</Form.Item>
 												<Form.Item className='mt-2'>
-													<Button className='btn btn-primary btn-block waves-effect waves-light' id='createButton' htmlType='submit'>
+													<Button className='btn btn-dark btn-block waves-effect waves-light' id='createButton' htmlType='submit'>
 														<FormattedMessage id='ResetPassword' />
 													</Button>
 												</Form.Item>

@@ -73,7 +73,7 @@ const ForgotPassword: React.FC = () => {
 												</Form.Item>
 												<Form.Item className='form-group row mb-0'>
 													<div className="col-12 text-right p-0">
-														<Button className='btn btn-primary w-md waves-effect waves-light' id='buttonSendPass' htmlType='submit'>
+														<Button className='btn btn-dark w-md waves-effect waves-light' id='buttonSendPass' htmlType='submit'>
 															<FormattedMessage id='Send' />
 														</Button>
 													</div>

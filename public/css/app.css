@@ -3161,7 +3161,7 @@ input[switch='dark']:checked + label {
 	position: absolute;
 	/* background: -webkit-gradient(linear, left top, right top, from(#252c48), to(#252c48));
     background: linear-gradient(to right, #252c48, #252c48); */
-	background: rgb(38, 64, 171);
+	background: rgb(131, 99, 1);
 	top: 0;
 	right: 0;
 	left: 0;

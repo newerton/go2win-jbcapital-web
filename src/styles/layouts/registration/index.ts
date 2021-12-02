@@ -8,7 +8,7 @@ export const Container = styled.div`
     .ant-form-item {
         color: #8687a7;
     }
-    .btn-primary {
+    .btn-dark {
         color: #fff;
         background-color: #3b5de7;
         border-color: #3b5de7;

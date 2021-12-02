@@ -117,12 +117,12 @@ const Home: React.FC = (props: any) => {
 													<Input.Password id='passInput' className='form-control' style={{ border: '1px solid #ced4da', borderRadius: '.25rem' }} />
 												</Form.Item>
 												<Form.Item className='mt-2'>
-													<Button className='btn btn-primary btn-block waves-effect waves-light' id='buttonRegister' htmlType='submit'>
+													<Button className='btn btn-dark btn-block waves-effect waves-light' id='buttonRegister' htmlType='submit'>
 														<FormattedMessage id='Register' />
 													</Button>
 												</Form.Item>
 												<div className='mt-2'>
-													<Button href='/login' className='btn btn-danger btn-block waves-effect waves-light'> <i className='mdi mdi-login-variant'></i><FormattedMessage id='AccessAccount' /></Button>
+													<Button href='/login' className='btn btn-secondary btn-block waves-effect waves-light'> <i className='mdi mdi-login-variant'></i><FormattedMessage id='AccessAccount' /></Button>
 												</div>
 												<div className='mt-4 text-center'>
 													<p className='mb-0'><FormattedMessage id='ClickAcceptTerms' /> <a href='/terms' className='text-primary'><FormattedMessage id='TermsOfUse' /></a></p>

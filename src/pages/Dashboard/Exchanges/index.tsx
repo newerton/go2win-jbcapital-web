@@ -129,7 +129,7 @@ const Exchanges: React.FC = () => {
 													dataIndex='keys'
 													key='keys'
 													render={(text, record: any) => (
-														// <Button className='btn btn-primary btn-block waves-effect waves-light' onClick={() => selectExchange(record.name)}>
+														// <Button className='btn btn-dark btn-block waves-effect waves-light' onClick={() => selectExchange(record.name)}>
 														// 	<i className='mdi mdi-information m-0' style={{ fontSize: '10px' }}></i>
 														// </Button>
 														<button type='button' onClick={() => selectExchange(record.name)} className='btn header-item noti-icon waves-effect' data-toggle='fullscreen'>
@@ -160,7 +160,7 @@ const Exchanges: React.FC = () => {
 											</Form.Item>
 											<Form.Item className='mt-4'>
 												<Container>
-													<Button className='btn btn-primary btn-block waves-effect waves-light' id='buttonRegister'
+													<Button className='btn btn-dark btn-block waves-effect waves-light' id='buttonRegister'
 														onClick={() => {
 															form.validateFields().then(values => {
 																form.resetFields()

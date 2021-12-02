@@ -123,7 +123,7 @@ const StrategyDetails: React.FC = () => {
 						</Form.Item>
 						<Form.Item>
 							<Container>
-								<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+								<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 								htmlType='submit'>
 									Update exchange {strSelected.exchanges[0].name}
 								</Button>
@@ -205,7 +205,7 @@ const StrategyDetails: React.FC = () => {
 								</Form.Item>
 								<Form.Item>
 									<Container>
-										<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+										<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 										htmlType='submit'>
 											Update exchange {strSelected.exchanges[1].name}
 										</Button>
@@ -287,7 +287,7 @@ const StrategyDetails: React.FC = () => {
 										</Form.Item>
 										<Form.Item>
 											<Container>
-												<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+												<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 												htmlType='submit'>
 													Update exchange {strSelected.exchanges[2].name}
 												</Button>
@@ -369,7 +369,7 @@ const StrategyDetails: React.FC = () => {
 												</Form.Item>
 												<Form.Item>
 													<Container>
-														<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+														<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 														htmlType='submit'>
 															Update exchange {strSelected.exchanges[3].name}
 														</Button>
@@ -451,7 +451,7 @@ const StrategyDetails: React.FC = () => {
 														</Form.Item>
 														<Form.Item>
 															<Container>
-																<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+																<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 																htmlType='submit'>
 																	Update exchange {strSelected.exchanges[4].name}
 																</Button>
@@ -533,7 +533,7 @@ const StrategyDetails: React.FC = () => {
 																</Form.Item>
 																<Form.Item>
 																	<Container>
-																		<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+																		<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 																		htmlType='submit'>
 																			Update exchange {strSelected.exchanges[5].name}
 																		</Button>
@@ -615,7 +615,7 @@ const StrategyDetails: React.FC = () => {
 																		</Form.Item>
 																		<Form.Item>
 																			<Container>
-																				<Button className='btn btn-primary btn-block waves-effect mt-2 waves-light' id='buttonRegister'
+																				<Button className='btn btn-dark btn-block waves-effect mt-2 waves-light' id='buttonRegister'
 																				htmlType='submit'>
 																					Update exchange {strSelected.exchanges[6].name}
 																				</Button>

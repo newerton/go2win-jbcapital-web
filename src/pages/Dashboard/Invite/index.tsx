@@ -55,7 +55,7 @@ const Invite: React.FC = () => {
 												</Form.Item>
 												<Form.Item>
 													<Container>
-														<Button className='btn btn-primary waves-effect mt-2 waves-light' id='buttonInvite' htmlType='submit'>
+														<Button className='btn btn-dark waves-effect mt-2 waves-light' id='buttonInvite' htmlType='submit'>
 															<FormattedMessage id='Invite' />
 														</Button>
 													</Container>
