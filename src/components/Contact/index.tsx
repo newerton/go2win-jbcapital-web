@@ -6,7 +6,7 @@ import { Container, RegisterImage, RegisterForm } from './../../styles/layouts/r
 import { Title } from '../../styles/modules/title'
 import { LinkStyle } from '../../styles/modules/link'
 import { ws } from '../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 
 const Contact: React.FC = () => {
 

@@ -5,7 +5,7 @@ import { IState } from '../../../../models/state'
 import Column from 'antd/lib/table/Column'
 import FooterDashboard from '../../../../components/FooterDashboard'
 import { ws } from '../../../../functions/ws'
-import { ActionCreators, AdminActionTypes } from 'mondvision-common'
+import { ActionCreators, AdminActionTypes } from 'jbcapital-common'
 import { FormattedMessage } from 'react-intl'
 
 const BrokersAdmin: React.FC = () => {

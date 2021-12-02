@@ -1,4 +1,4 @@
-import { ActionTypes, ISecurityAction } from 'mondvision-common'
+import { ActionTypes, ISecurityAction } from 'jbcapital-common'
 import { ISecurity, Security } from '../models/security'
 
 export const security = (state: ISecurity = new Security(), action: ISecurityAction): ISecurity => {

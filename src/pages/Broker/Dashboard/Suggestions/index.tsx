@@ -5,7 +5,7 @@ import { IState } from '../../../../models/state'
 import { Container } from '../../../../styles/modules/form'
 import FooterDashboard from '../../../../components/FooterDashboard'
 import { ws } from '../../../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 
 const Suggestions: React.FC = () => {
 

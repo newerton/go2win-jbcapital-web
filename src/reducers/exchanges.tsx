@@ -1,4 +1,4 @@
-import { ExchangeActionTypes, IBotExchange } from 'mondvision-common'
+import { ExchangeActionTypes, IBotExchange } from 'jbcapital-common'
 
 export const exchanges = (state: IBotExchange[] = [], action: any): IBotExchange[] => {
 	switch (action.type) {

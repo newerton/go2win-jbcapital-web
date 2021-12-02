@@ -1,4 +1,4 @@
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import React from 'react'
 import { toast } from 'react-toastify'
 import { useSelector } from 'react-redux'
@@ -84,7 +84,7 @@ const ForgotPassword: React.FC = () => {
 								</div>
 								<div className='mt-5 text-center'>
 									<p><FormattedMessage id='Remembered' /><a href='/login' className='font-weight-medium text-primary'><FormattedMessage id='AccessAccount' /></a> </p>
-									<p>© 2021 MondVision</p>
+									<p>© 2021 JBCapitalsp</p>
 								</div>
 							</div>
 						</div>

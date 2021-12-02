@@ -2,7 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import { IState } from '../../../../models/state'
 import { useHistory } from 'react-router-dom'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import { ws } from '../../../../functions/ws'
 
 

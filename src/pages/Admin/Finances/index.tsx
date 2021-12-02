@@ -8,7 +8,7 @@ import { Button, Form, Input } from 'antd'
 import { Container } from '../../../styles/modules/form'
 import FooterDashboard from '../../../components/FooterDashboard'
 import { ws } from '../../../functions/ws'
-import { ActionCreators, AdminActionTypes } from 'mondvision-common'
+import { ActionCreators, AdminActionTypes } from 'jbcapital-common'
 
 const UsersAdmin: React.FC = () => {
 

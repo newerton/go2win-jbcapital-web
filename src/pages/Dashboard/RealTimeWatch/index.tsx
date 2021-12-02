@@ -1,4 +1,4 @@
-import { ActionCreators, round } from 'mondvision-common'
+import { ActionCreators, round } from 'jbcapital-common'
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IState } from '../../../models/state'

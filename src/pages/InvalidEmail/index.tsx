@@ -46,7 +46,7 @@ const InvalidEmail: React.FC = () => {
 							</div>
 							<div className='mt-5 text-center'>
 								<p><FormattedMessage id='StillDontHaveAccount' /><a href='/' className='font-weight-medium text-primary'><FormattedMessage id='RegisterNow' /></a> </p>
-								<p>© 2021 MondVision</p>
+								<p>© 2021 JBCapitalsp</p>
 							</div>
 						</div>
 					</div>

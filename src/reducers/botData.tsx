@@ -1,4 +1,4 @@
-import { IBotData, IServerAction, ServerActionTypes } from 'mondvision-common'
+import { IBotData, IServerAction, ServerActionTypes } from 'jbcapital-common'
 
 export const botData = (state: IBotData | null = null, action: IServerAction): IBotData | null => {
 	switch (action.type) {

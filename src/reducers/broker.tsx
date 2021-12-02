@@ -1,4 +1,4 @@
-import { BrokerActionTypes, IBrokerAction, IBrokerData } from 'mondvision-common'
+import { BrokerActionTypes, IBrokerAction, IBrokerData } from 'jbcapital-common'
 
 export const broker = (state: IBrokerData | null = null, action: IBrokerAction): any => {
 	switch (action.type) {

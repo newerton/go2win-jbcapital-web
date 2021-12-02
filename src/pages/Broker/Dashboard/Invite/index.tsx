@@ -1,6 +1,6 @@
 import React from 'react'
 import { Button, Form, Input } from 'antd'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import { ws } from '../../../../functions/ws'
 import { FormattedMessage } from 'react-intl'
 import { useSelector } from 'react-redux'

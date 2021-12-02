@@ -1,7 +1,7 @@
 import React from 'react'
 import FooterDashboard from '../../../../components/FooterDashboard'
 import { ws } from '../../../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import { Container } from '../../../../styles/modules/form'
 import { Button, Form, Input } from 'antd'
 import { FormattedMessage } from 'react-intl'

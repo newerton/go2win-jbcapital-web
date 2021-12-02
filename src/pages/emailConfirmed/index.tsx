@@ -48,7 +48,7 @@ const EmailConfirmed: React.FC = () => {
 								</div>
 							</div>
 							<div className='mt-5 text-center'>
-								<p>© 2021 MondVision</p>
+								<p>© 2021 JBCapitalsp</p>
 							</div>
 						</div>
 					</div>

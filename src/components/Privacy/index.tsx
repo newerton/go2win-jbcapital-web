@@ -27,15 +27,15 @@ const PrivacyComp: React.FC = () => {
 						<PDark size='1'>
 							As used herein, the following terms are defined as follows:
 							<br /><br />
-							2.1 Mond Vision account means a user-accessible account offered by Mond Vision, this website, to report
+							2.1 JBCapital account means a user-accessible account offered by JBCapital, this website, to report
 							activities in cryptocurrency exchanges accounts provided by customer through private keys accesses using APIs
 							and offer rewards beyond what is already been agreed according to customer plan selected.
 							<br /><br />
 							2.2 Cryptocurrency exchanges accounts means a user-accessible account in a third-party service provider,
-							which is used by Mond Vision to have access to the market and connect bots and algorithms to perform operations
+							which is used by JBCapital to have access to the market and connect bots and algorithms to perform operations
 							in order to achieve profits to user.
 							<br /><br />
-							 2.3 “We,” and “Us” refers to Mond Vision.
+							 2.3 “We,” and “Us” refers to JBCapital.
 							<br /><br />
 							2.4 “Personal Information” or “Personal Data” or “your data” refers to any information relating to you, as
 							an identified or identifiable natural person, including your name, an identification number, location data,
@@ -59,7 +59,7 @@ const PrivacyComp: React.FC = () => {
 							<br /><br />
 							Your personal information provided during you open an account in a cryptocurrency exchange is managed
 							and protected by third-party responsible for the exchange.
-							Mond Vision does not have access to information provided in cryptocurrency exchanges websites.
+							JBCapital does not have access to information provided in cryptocurrency exchanges websites.
 						</PDark>
 						<Title size='1.7'><span>4. Information we may collect about you</span></Title>
 						<PDark size='1'>
@@ -123,13 +123,13 @@ const PrivacyComp: React.FC = () => {
 							remove that information from our records. The Company will require the user to close his or her account
 							and will not allow the use of our products and services. If you are a parent or guardian of a Child, and
 							you become aware that a Child has provided personal information to us, please contact us at
-							contact@mond.vision and you may request to exercise your applicable access, rectification,
+							contact@jbcapitalsp.com and you may request to exercise your applicable access, rectification,
 							cancellation, and/or objection rights.
 						</PDark>
 						<Title size='1.7'><span>11. If you have a complaint</span></Title>
 						<PDark size='1'>
 							Any questions, complaints, comments and requests regarding this Privacy Notice are welcome and should
-							be addressed to contact@mond.vision.
+							be addressed to contact@jbcapitalsp.com.
 						</PDark>
 					</PrivacyText>
 				</Container>

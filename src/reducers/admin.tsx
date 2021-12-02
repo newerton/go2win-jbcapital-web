@@ -1,4 +1,4 @@
-import { AdminActionTypes, IAdminAction, IAdminData } from 'mondvision-common'
+import { AdminActionTypes, IAdminAction, IAdminData } from 'jbcapital-common'
 
 export const admin = (state: IAdminData | null = null, action: IAdminAction): any => {
 	switch (action.type) {

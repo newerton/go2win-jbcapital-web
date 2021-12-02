@@ -11,7 +11,7 @@ import Invite from './Invite'
 import Profile from './Profile'
 import Suggestions from './Suggestions'
 import { ws } from '../../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 
 const BrokerDashboard: React.FC = () => {
 	const { user, botData } = useSelector((state: IState) => state)

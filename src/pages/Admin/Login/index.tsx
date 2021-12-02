@@ -1,4 +1,4 @@
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import React from 'react'
 import { FormattedMessage } from 'react-intl'
 import { toast } from 'react-toastify'
@@ -108,7 +108,7 @@ const AdminLogin: React.FC = () => {
 									</div>
 								</div>
 								<div className='mt-5 text-center'>
-									<p>© 2021 MondVision</p>
+									<p>© 2021 JBCapitalsp</p>
 								</div>
 							</div>
 						</div>

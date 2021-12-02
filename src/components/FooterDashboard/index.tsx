@@ -8,7 +8,7 @@ const FooterDashboard: React.FC = () => {
 				<div className='container-fluid'>
 					<div className='row'>
 						<div className='col-sm-6'>
-							© {(new Date().getFullYear())} MondVision
+							© {(new Date().getFullYear())} JBCapitalsp
 						</div>
 					</div>
 				</div>

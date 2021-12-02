@@ -1,4 +1,4 @@
-import { ActionCreators, IStrategy, IStrategyExchange } from 'mondvision-common'
+import { ActionCreators, IStrategy, IStrategyExchange } from 'jbcapital-common'
 import React, { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { Button, Form, Input, InputNumber, Select, Switch } from 'antd'

@@ -8,7 +8,7 @@ import { Button, Form, Input, InputNumber } from 'antd'
 import { Container } from '../../../../styles/modules/form'
 import { toast } from 'react-toastify'
 import { ws } from '../../../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import FooterDashboard from '../../../../components/FooterDashboard'
 
 const WalletBroker: React.FC = () => {

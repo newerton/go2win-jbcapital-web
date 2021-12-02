@@ -8,7 +8,7 @@ import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IState } from '../../models/state'
 import { ws } from '../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import { ButtonGreen, ButtonRed } from '../../styles/modules/button'
 import { PBold } from '../../styles/modules/p'
 

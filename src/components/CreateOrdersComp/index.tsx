@@ -5,7 +5,7 @@ import { Container } from '../../styles/layouts/components/CreateOrders'
 import { useSelector } from 'react-redux'
 import { IState } from '../../models/state'
 import { ws } from '../../functions/ws'
-import { ActionCreators, IOrder, Order } from 'mondvision-common'
+import { ActionCreators, IOrder, Order } from 'jbcapital-common'
 import { Form, InputNumber, Select } from 'antd'
 import { FormSubmitOrder } from '../../styles/layouts/components/Input'
 

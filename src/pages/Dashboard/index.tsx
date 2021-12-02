@@ -19,7 +19,7 @@ import RealTimeWatch from './RealTimeWatch'
 import Deposit from './Deposit'
 import { useDispatch, useSelector } from 'react-redux'
 import { IState } from '../../models/state'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import { ws } from '../../functions/ws'
 // import Errors from './Errors'
 

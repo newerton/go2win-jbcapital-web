@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux'
 import { IState } from '../../models/state'
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons'
 import { ws } from '../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import { Button } from '../../styles/modules/button'
 import { v4 as uuid } from 'uuid'
 

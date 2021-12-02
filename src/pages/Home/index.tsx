@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { toast } from 'react-toastify'
 import PasswordStrengthBar from 'react-password-strength-bar'
 import { ws } from '../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import logoImg from './../../assets/img/logo-sm-dark.png'
 import { FormattedMessage } from 'react-intl'
 import { Form, Input, Button } from 'antd'
@@ -133,7 +133,7 @@ const Home: React.FC = (props: any) => {
 								</div>
 								<div className='mt-5 text-center'>
 									<p><FormattedMessage id='AlreadyHaveAccount' /><a href='/login' className='font-weight-medium text-primary'><FormattedMessage id='Enter' /></a> </p>
-									<p>© {(new Date().getFullYear())} MondVision</p>
+									<p>© {(new Date().getFullYear())} JBCapitalsp</p>
 								</div>
 							</div>
 						</div>

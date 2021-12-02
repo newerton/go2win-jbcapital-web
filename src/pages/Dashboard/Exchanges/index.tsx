@@ -1,4 +1,4 @@
-import { ActionCreators, IBotExchange } from 'mondvision-common'
+import { ActionCreators, IBotExchange } from 'jbcapital-common'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
 import RightBar from '../../../components/DRightbar'

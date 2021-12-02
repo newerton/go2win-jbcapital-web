@@ -1,5 +1,5 @@
 import { Button, Form, Input, InputNumber, Select } from 'antd'
-import { ActionCreators, IOrder, Order } from 'mondvision-common'
+import { ActionCreators, IOrder, Order } from 'jbcapital-common'
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { FormattedMessage } from 'react-intl'

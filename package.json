@@ -1,5 +1,5 @@
 {
-	"name": "mondvision-web",
+	"name": "jbcapital-web",
 	"version": "1.0.0",
 	"private": true,
 	"scripts": {
@@ -7,30 +7,30 @@
 		"build": "react-scripts build",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject",
-		"common": "npm i ../mondvision-common/dist",
-		"cp-tgz": "ncp ../mondvision-common/mondvision-common.tgz ./mondvision-common.tgz",
-		"tgz": "npm i mondvision-common.tgz",
+		"common": "npm i ../jbcapital-common/dist",
+		"cp-tgz": "ncp ../jbcapital-common/jbcapital-common.tgz ./jbcapital-common.tgz",
+		"tgz": "npm i jbcapital-common.tgz",
 		"clean": "rimraf ./build/*",
-		"cp-prd": "scp -i ~/prod-apps.pem -r ./build/* ubuntu@ec2-99-81-13-123.eu-west-1.compute.amazonaws.com:~/projects/mondvision-web/",
+		"cp-prd": "scp -i ~/prod-apps.pem -r ./build/* ubuntu@ec2-52-213-188-159.eu-west-1.compute.amazonaws.com:~/projects/jbcapital-web/",
 		"deploy-prd": "npm run clean && npm run cp-tgz && npm run tgz && npm run build && npm run cp-prd && npm run common"
 	},
 	"proxy": "http://localhost:8000",
 	"repository": {
 		"type": "git",
-		"url": "ssh://git-codecommit.eu-west-1.amazonaws.com/v1/repos/mondvision-web"
+		"url": "ssh://git-codecommit.eu-west-1.amazonaws.com/v1/repos/jbcapital-web"
 	},
 	"build": {
-		"appId": "mondvision-client",
+		"appId": "jbcapital-client",
 		"directories": {
 			"buildResources": "assets"
 		},
 		"win": {
 			"category": "finances",
-			"iconUrl": "mondvision.png"
+			"iconUrl": "jbcapital.png"
 		},
 		"mac": {
 			"category": "finances",
-			"iconUrl": "mondvision.png"
+			"iconUrl": "jbcapital.png"
 		}
 	},
 	"eslintConfig": {
@@ -62,7 +62,7 @@
 		"formik": "^2.1.5",
 		"litepicker": "^2.0.11",
 		"moment": "^2.27.0",
-		"mondvision-common": "file:../mondvision-common/dist",
+		"jbcapital-common": "file:../jbcapital-common/dist",
 		"ncp": "^2.0.0",
 		"polished": "^3.6.5",
 		"react": "^16.13.1",

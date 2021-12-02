@@ -6,7 +6,7 @@ import { IState } from '../../../../models/state'
 import Column from 'antd/lib/table/Column'
 import FooterDashboard from '../../../../components/FooterDashboard'
 import { ws } from '../../../../functions/ws'
-import { ActionCreators, BrokerActionTypes } from 'mondvision-common'
+import { ActionCreators, BrokerActionTypes } from 'jbcapital-common'
 
 const CustomersBroker: React.FC = () => {
 

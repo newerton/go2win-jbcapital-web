@@ -1,4 +1,4 @@
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import logo from './../../assets/img/logo.png'
@@ -89,7 +89,7 @@ const CreatePassword: React.FC = () => {
 								</div>
 								<div className='mt-5 text-center'>
 									<p><FormattedMessage id='StillDontHaveAccount' /> <a href='/' className='font-weight-medium text-primary'><FormattedMessage id='RegisterNow' /> </a> </p>
-									<p>© 2021 MondVision</p>
+									<p>© 2021 JBCapitalsp</p>
 								</div>
 							</div>
 						</div>

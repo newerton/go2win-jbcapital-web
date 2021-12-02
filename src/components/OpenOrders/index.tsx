@@ -6,7 +6,7 @@ import { CancelButton, Title } from './../../styles/layouts/components/Dashboard
 import { Table, Tag, Space, Modal, Form, Input } from 'antd'
 import { IState } from '../../models/state'
 import { ws } from '../../functions/ws'
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 
 const { Column } = Table
 

@@ -1,4 +1,4 @@
-import { ICryptocurrency } from 'mondvision-common'
+import { ICryptocurrency } from 'jbcapital-common'
 
 export const cryptoSelected = (state: ICryptocurrency | null = null, action: any): ICryptocurrency | null => {
 	switch (action.type) {

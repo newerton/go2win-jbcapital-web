@@ -1,4 +1,4 @@
-import { ActionTypes, ActionCreators } from 'mondvision-common'
+import { ActionTypes, ActionCreators } from 'jbcapital-common'
 import React from 'react'
 import { ws } from '../../functions/ws'
 

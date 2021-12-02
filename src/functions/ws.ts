@@ -1,4 +1,4 @@
-import { ActionTypes, error, IAction, info, log, timeSpan, ToastActionTypes, warn } from 'mondvision-common'
+import { ActionTypes, error, IAction, info, log, timeSpan, ToastActionTypes, warn } from 'jbcapital-common'
 import { EventEmitter } from 'events'
 import { toast } from 'react-toastify'
 import { store } from '../reducers'

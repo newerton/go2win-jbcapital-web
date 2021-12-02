@@ -1,4 +1,4 @@
-import { IAlert, IAlertAction, AlertActionTypes } from 'mondvision-common'
+import { IAlert, IAlertAction, AlertActionTypes } from 'jbcapital-common'
 
 export const alerts = (state: IAlert[] = [], action: IAlertAction): IAlert[] => {
 	switch (action.type) {

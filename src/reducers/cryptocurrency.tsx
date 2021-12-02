@@ -1,4 +1,4 @@
-import { ICryptocurrency, CryptocurrencyActionTypes } from 'mondvision-common'
+import { ICryptocurrency, CryptocurrencyActionTypes } from 'jbcapital-common'
 
 export const cryptocurrencies = (state: ICryptocurrency[] = [], action: any): ICryptocurrency[] => {
 	switch (action.type) {

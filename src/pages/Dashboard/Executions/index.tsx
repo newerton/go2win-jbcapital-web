@@ -1,7 +1,7 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { Redirect } from 'react-router'
-import { IOrderWeb, OrderWeb } from 'mondvision-common'
+import { IOrderWeb, OrderWeb } from 'jbcapital-common'
 import { FormattedMessage } from 'react-intl'
 import { IState } from '../../../models/state'
 import RightBar from '../../../components/DRightbar'

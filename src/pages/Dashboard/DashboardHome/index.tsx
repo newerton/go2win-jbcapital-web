@@ -1,4 +1,4 @@
-import { round, timeSpan } from 'mondvision-common'
+import { round, timeSpan } from 'jbcapital-common'
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import RightBar from '../../../components/DRightbar'

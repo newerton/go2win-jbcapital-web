@@ -1,4 +1,4 @@
-import { IBot } from 'mondvision-common'
+import { IBot } from 'jbcapital-common'
 
 export const bot = (state: IBot | null = null, action: any): IBot | null => {
 	switch (action.type) {

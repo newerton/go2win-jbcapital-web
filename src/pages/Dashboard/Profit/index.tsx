@@ -7,7 +7,7 @@ import { FormattedMessage } from 'react-intl'
 import { Redirect } from 'react-router'
 import RightBar from '../../../components/DRightbar'
 import FooterDashboard from '../../../components/FooterDashboard'
-import { round, timeSpan } from 'mondvision-common'
+import { round, timeSpan } from 'jbcapital-common'
 import { ChartLineProfit } from '../../../components/Charts'
 import { RowCharts, ColChart } from '../../../styles/layouts/balance'
 

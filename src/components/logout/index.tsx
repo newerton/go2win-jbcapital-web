@@ -1,4 +1,4 @@
-import { ActionCreators } from 'mondvision-common'
+import { ActionCreators } from 'jbcapital-common'
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Redirect } from 'react-router-dom'

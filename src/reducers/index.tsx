@@ -12,7 +12,7 @@ import { realTimeWatch } from './realTimeWatch'
 import { admin } from './admin'
 import { broker } from './broker'
 import { alerts } from './alerts'
-import { timeSpan } from 'mondvision-common'
+import { timeSpan } from 'jbcapital-common'
 import { persistStore, persistReducer } from 'redux-persist'
 import expireIn from 'redux-persist-transform-expire-in'
 import storage from 'redux-persist/lib/storage'
@@ -22,7 +22,7 @@ import { cryptoSelected } from './cryptoSelected'
 import { strSelected } from './strSelected'
 
 const expireTime = timeSpan('180m') // expire in 2h
-const expirationKey = 'expirationKeymondvision'
+const expirationKey = 'expirationKeyjbcapitalsp'
 
 const reducers = combineReducers<IState>({
 	user,
@@ -43,7 +43,7 @@ const reducers = combineReducers<IState>({
 })
 
 const persistConfig = {
-	key: 'mondvision',
+	key: 'jbcapitalsp',
 	storage,
 	whitelist: ['locale'],
 	transforms: [expireIn(expireTime, expirationKey, [])],

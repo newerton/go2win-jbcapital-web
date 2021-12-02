@@ -1,4 +1,4 @@
-import { IUser, IUserAction, UserActionTypes } from 'mondvision-common'
+import { IUser, IUserAction, UserActionTypes } from 'jbcapital-common'
 
 export const user = (state: IUser | null = null, action: IUserAction): IUser | null => {
 	switch (action.type) {
