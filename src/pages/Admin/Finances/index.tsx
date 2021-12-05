@@ -120,8 +120,6 @@ const UsersAdmin: React.FC = () => {
 															<p className='text-muted font-weight-medium mt-1 mb-5'>{admin.userDetails.balance}</p>
 														</div>
 														<div className='col-xl-3'>
-															<h6>< FormattedMessage id='BotId' /></h6>
-															<p className='text-muted font-weight-medium mt-1 mb-5'>{admin.userDetails.botId}</p>
 															<h6>< FormattedMessage id='Profit' /></h6>
 															<p className='text-muted font-weight-medium mt-1 mb-5'>{admin.userDetails.profit}</p>
 														</div>

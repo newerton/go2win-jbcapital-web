@@ -4,7 +4,6 @@ import { useSelector } from 'react-redux'
 import { IState } from '../../../models/state'
 import { Container } from '../../../styles/modules/form'
 import FooterDashboard from '../../../components/FooterDashboard'
-import RightBar from '../../../components/DRightbar'
 import swal from 'sweetalert'
 import { ws } from '../../../functions/ws'
 import { ActionCreators } from 'jbcapital-common'
@@ -112,7 +111,7 @@ const Profile: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-md-12 col-xl-9'>
+						<div className='col-md-12 col-xl-12'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
@@ -242,7 +241,6 @@ const Profile: React.FC = () => {
 								</div>
 							}
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

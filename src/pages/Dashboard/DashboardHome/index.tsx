@@ -1,7 +1,6 @@
 import { round, timeSpan } from 'jbcapital-common'
 import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import RightBar from '../../../components/DRightbar'
+import { useSelector } from 'react-redux'
 import FooterDashboard from '../../../components/FooterDashboard'
 import { IState } from '../../../models/state'
 import { FormattedMessage } from 'react-intl'
@@ -12,14 +11,6 @@ import { RowCharts, ColChart } from '../../../styles/layouts/balance'
 const DashboardHome: React.FC = () => {
 
 	const { user, botData, locale } = useSelector((state: IState) => state)
-
-	const dispatch = useDispatch()
-	dispatch({ type: 'cryptoSelected.Change', cryptoSelected: null })
-	dispatch({ type: 'strSelected.Change', strSelected: null })
-
-	// if (user!.bots.length > 1) {
-	// 	return <Redirect to='/dashboard/bots' />
-	// }
 
 	let amount = 0
 	const qrCodeUrlBase = 'https://chart.googleapis.com/chart?chs=200x200&chld=M%7C0&cht=qr&chl='
@@ -176,7 +167,6 @@ const DashboardHome: React.FC = () => {
 								</div>
 							</div>
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

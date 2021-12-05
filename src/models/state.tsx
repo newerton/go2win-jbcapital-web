@@ -1,4 +1,4 @@
-import { IBotData, IBotExchange, IOrder, ICryptocurrency, IUser, IAlert, IBot, IStrategy, IBrokerData, IAdminData } from 'jbcapital-common'
+import { IBotData, IBotExchange, IOrder, IUser, IAlert, IBrokerData, IAdminData } from 'jbcapital-common'
 import { ISecurity } from './security'
 export interface IState {
 	user: IUser | null

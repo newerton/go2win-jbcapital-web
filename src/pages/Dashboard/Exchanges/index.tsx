@@ -1,7 +1,6 @@
 import { ActionCreators, IBotExchange } from 'jbcapital-common'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
-import RightBar from '../../../components/DRightbar'
 import { FormattedMessage } from 'react-intl'
 import FooterDashboard from '../../../components/FooterDashboard'
 import { ws } from '../../../functions/ws'
@@ -75,7 +74,7 @@ const Exchanges: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-md-12 col-xl-5'>
+						<div className='col-md-12 col-xl-7'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
@@ -132,7 +131,7 @@ const Exchanges: React.FC = () => {
 								</div>
 							</div>
 						</div>
-						<div className='col-xl-4'>
+						<div className='col-xl-5'>
 							{exchangeSelected !== '' ?
 								<div className='card'>
 									<div className='card-body'>
@@ -160,7 +159,6 @@ const Exchanges: React.FC = () => {
 								: <div></div>
 							}
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

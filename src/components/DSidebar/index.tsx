@@ -8,7 +8,7 @@ import { FormattedMessage } from 'react-intl'
 
 const Sidebar: React.FC = () => {
 
-	const { user, botSelected } = useSelector((state: IState) => state)
+	const { user } = useSelector((state: IState) => state)
 
 	const history = useHistory()
 
@@ -61,7 +61,7 @@ const Sidebar: React.FC = () => {
 									history.push('/dashboard')
 								}} className='has-arrow waves-effect'>
 									<i className='mdi mdi-robot-vacuum'></i>
-									<span>{botSelected ? botSelected : 'Bot'}</span>
+									<span>Bot</span>
 								</a>
 								<ul className='sub-menu' aria-expanded='false'>
 									<li><a onClick={() => {

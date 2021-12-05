@@ -1,18 +1,12 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
-import { Redirect } from 'react-router'
 import { IOrderWeb, OrderWeb } from 'jbcapital-common'
 import { FormattedMessage } from 'react-intl'
 import { IState } from '../../../models/state'
-import RightBar from '../../../components/DRightbar'
 import FooterDashboard from '../../../components/FooterDashboard'
 
 const Executions: React.FC = () => {
-	const { locale, botData, botSelected } = useSelector((state: IState) => state)
-
-	if (!botSelected ) {
-		return <Redirect to='/dashboard/bots' />
-	}
+	const { locale, botData } = useSelector((state: IState) => state)
 
 	const ordersWebArray: IOrderWeb[] = []
 	let order: IOrderWeb = new OrderWeb()
@@ -63,7 +57,7 @@ const Executions: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-xl-9'>
+						<div className='col-xl-12'>
 							{ordersWebArray ? (
 								ordersWebArray.map((o) => {
 									return (
@@ -108,7 +102,6 @@ const Executions: React.FC = () => {
 									<div></div>
 							)}
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

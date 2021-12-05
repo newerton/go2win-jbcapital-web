@@ -4,7 +4,6 @@ import { IState } from '../../../models/state'
 import Usdt from './../../../assets/img/usdt.jpg'
 import { FormattedMessage } from 'react-intl'
 import FooterDashboard from '../../../components/FooterDashboard'
-import RightBar from '../../../components/DRightbar'
 import { Redirect } from 'react-router'
 
 const Deposit: React.FC = () => {
@@ -54,7 +53,6 @@ const Deposit: React.FC = () => {
 								</div>
 							</div>
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

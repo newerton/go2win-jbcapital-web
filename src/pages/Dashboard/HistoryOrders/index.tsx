@@ -2,7 +2,6 @@ import React from 'react'
 import { Table, Tag } from 'antd'
 import { useSelector } from 'react-redux'
 import { FormattedMessage } from 'react-intl'
-import { Redirect } from 'react-router'
 import { IState } from '../../../models/state'
 import FooterDashboard from '../../../components/FooterDashboard'
 
@@ -10,11 +9,7 @@ const { Column } = Table
 
 const HistoryOrders: React.FC = () => {
 
-	const { botData, botSelected, locale } = useSelector((state: IState) => state)
-
-	if (!botSelected) {
-		return <Redirect to='/dashboard/bots' />
-	}
+	const { botData, locale } = useSelector((state: IState) => state)
 
 	const ordersClosed = botData?.orders.filter(i => i.exchangeStatus === 'closed' || i.exchangeStatus === 'canceled')
 	

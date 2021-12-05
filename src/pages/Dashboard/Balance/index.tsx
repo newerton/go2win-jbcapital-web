@@ -1,18 +1,12 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { IState } from '../../../models/state'
-import RightBar from '../../../components/DRightbar'
 import { FormattedMessage } from 'react-intl'
 import FooterDashboard from '../../../components/FooterDashboard'
-import { Redirect } from 'react-router'
 
 const Balance: React.FC = () => {
 
-	const { botData, botSelected } = useSelector((state: IState) => state)
-
-	if (!botSelected) {
-		return <Redirect to='/dashboard/bots' />
-	}
+	const { botData } = useSelector((state: IState) => state)
 
 	const balances = botData?.balances.filter(item => item.exchangeName !== 'TOTAL')
 	const balancesTotal = botData?.balances.filter(item => item.exchangeName === 'TOTAL')
@@ -240,7 +234,6 @@ const Balance: React.FC = () => {
 								</div>
 							</div>
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

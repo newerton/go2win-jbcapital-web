@@ -22,7 +22,7 @@ const Dashboard: React.FC = () => {
 	const dispatch = useDispatch()
 
 	if (user) {
-		ws.send(ActionCreators.Server.getBotAllData())
+		ws.send(ActionCreators.Bot.getBotAllData(user.exchanges[0].botExchangeId))
 		dispatch({ type: 'exchanges.Change', exchangesSelected: user.exchanges })
 	}
 	

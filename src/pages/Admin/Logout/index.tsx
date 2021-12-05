@@ -8,13 +8,10 @@ export const Logout: React.FC = () => {
 	ws.send(ActionCreators.User.logout())
 	const dispatch = useDispatch()
 	dispatch(ActionCreators.User.unload())
-	dispatch(ActionCreators.Server.unloadBotAllData())
+	dispatch(ActionCreators.Bot.unloadBotAllData())
 	dispatch(ActionCreators.Exchanges.unload())
-	dispatch(ActionCreators.Cryptocurrency.unload())
 	dispatch(ActionCreators.Alert.unload())
 	dispatch(ActionCreators.Admin.unload())
-	dispatch({ type: 'botSelected.Change', botSelected: null })
 	dispatch({ type: 'exchanges.Change', exchangesSelected: [] })
-	dispatch({ type: 'cryptocurrencies.Change', cryptocurrenciesSelected: [] })
 	return <Redirect to='/admin' />
 }

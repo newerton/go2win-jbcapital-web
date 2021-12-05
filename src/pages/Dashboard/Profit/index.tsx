@@ -4,8 +4,6 @@ import { useSelector } from 'react-redux'
 import { IState } from '../../../models/state'
 import Column from 'antd/lib/table/Column'
 import { FormattedMessage } from 'react-intl'
-import { Redirect } from 'react-router'
-import RightBar from '../../../components/DRightbar'
 import FooterDashboard from '../../../components/FooterDashboard'
 import { round, timeSpan } from 'jbcapital-common'
 import { ChartLineProfit } from '../../../components/Charts'
@@ -13,11 +11,7 @@ import { RowCharts, ColChart } from '../../../styles/layouts/balance'
 
 const Profit: React.FC = () => {
 
-	const { locale, botData, botSelected, user } = useSelector((state: IState) => state)
-
-	if (!botSelected) {
-		return <Redirect to='/dashboard/bots' />
-	}
+	const { locale, botData } = useSelector((state: IState) => state)
 
 	const chartData = botData?.profitBot.latWAvgPrice?.filter(item =>
 		item.date !== 'TOTAL' && (new Date(item.date)) >= new Date(Date.now() - timeSpan('20d')))
@@ -63,7 +57,7 @@ const Profit: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-xl-9'>
+						<div className='col-xl-12'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
@@ -115,7 +109,6 @@ const Profit: React.FC = () => {
 								</div>
 							</div>
 						</div>
-						<RightBar />
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>

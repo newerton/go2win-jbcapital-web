@@ -112,8 +112,6 @@ const CustomersBroker: React.FC = () => {
 															<p className='text-muted font-weight-medium mt-1 mb-5'>{broker.customerDetails.balance}</p>
 														</div>
 														<div className='col-xl-3'>
-															<h6><FormattedMessage id='BotId' /></h6>
-															<p className='text-muted font-weight-medium mt-1 mb-5'>{broker.customerDetails.botId}</p>
 															<h6><FormattedMessage id='Profit' /></h6>
 															<p className='text-muted font-weight-medium mt-1 mb-5'>{broker.customerDetails.profit}</p>
 														</div>
