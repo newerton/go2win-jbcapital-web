@@ -28,7 +28,7 @@ const Maintenance: React.FC = () => {
 										<h5 className='text-white font-size-20'><FormattedMessage id='Maintenance' /></h5>
 										<p className='text-white-50 mb-0'><FormattedMessage id='TryAgainLater' /></p>
 										<a href='/login' className='logo logo-admin mt-4'>
-											<img src={logoImg} alt='' height='30' />
+											<img src={logoImg} alt='' height='60' />
 										</a>
 									</div>
 								</div>

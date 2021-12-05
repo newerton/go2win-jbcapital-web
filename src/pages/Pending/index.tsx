@@ -41,7 +41,7 @@ const Pending: React.FC = () => {
 									<div className='position-relative'>
 										<h5 className='text-white font-size-20'><FormattedMessage id='WelcomeBack' /></h5>
 										<a href='/login' className='logo logo-admin mt-4'>
-											<img src={logoImg} alt='' height='30' />
+											<img src={logoImg} alt='' height='60' />
 										</a>
 									</div>
 								</div>

@@ -54,7 +54,7 @@ const ForgotPassword: React.FC = () => {
 											<h5 className='text-white font-size-20'><FormattedMessage id='PasswordRecovery' /></h5>
 											<p className='text-white-50 mb-0'><FormattedMessage id ='EnterEmailPasswordRecovery' /></p>
 											<a href='/login' className='logo logo-admin mt-4'>
-												<img src={logoImg} alt='' height='30' />
+												<img src={logoImg} alt='' height='60' />
 											</a>
 										</div>
 									</div>
