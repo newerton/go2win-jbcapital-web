@@ -6,14 +6,9 @@ export interface IState {
 	openOrders: IOrder[]
 	orderHistory: IOrder[]
 	exchanges: IBotExchange[]
-	cryptocurrencies: ICryptocurrency[]
 	security: ISecurity
 	locale: string
-	botSelected: string | null
-	realTimeWatch: boolean
 	admin: IAdminData | null
 	alerts: IAlert[]
-	cryptoSelected: ICryptocurrency | null
-	strSelected: IStrategy | null
 	broker: IBrokerData | null
 }

@@ -141,6 +141,7 @@ export default {
 		Running: 'Funcionando',
 		Stopped: 'Parado',
 		PleaseInputKey: 'Por favor, insira a chave!',
+		PleaseInputToken: 'Por favor, insira o Token!',
 		Secret: 'Secreta',
 		PleaseInputSecret: 'Por favor, insira a chave secreta!',
 		Passphrase: 'Frase de segurança',

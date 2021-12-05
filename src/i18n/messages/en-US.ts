@@ -142,6 +142,7 @@ export default {
 		Running: 'Running',
 		Stopped: 'Stopped',
 		PleaseInputKey: 'Please, input key!',
+		PleaseInputToken: 'Please, input Token!',
 		Secret: 'Secret',
 		PleaseInputSecret: 'Please, input secret key!',
 		Passphrase: 'Passphrase',

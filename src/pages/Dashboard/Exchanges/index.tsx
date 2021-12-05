@@ -10,17 +10,12 @@ import { Button, Form, Input, Space, Switch, Table, Tag } from 'antd'
 import Column from 'antd/lib/table/Column'
 import { v4 as uuid } from 'uuid'
 import { Container } from '../../../styles/modules/form'
-import { Redirect } from 'react-router'
 
 const Exchanges: React.FC = () => {
 
-	const { exchanges, botSelected } = useSelector((state: IState) => state)
+	const { exchanges } = useSelector((state: IState) => state)
 
 	const [exchangeSelected, setExchangeSelected] = useState('')
-
-	if (!botSelected) {
-		return <Redirect to='/dashboard/bots' />
-	}
 
 	const selectExchange = (exchangeName: string): void => {
 		setExchangeSelected(exchangeName)
@@ -40,7 +35,7 @@ const Exchanges: React.FC = () => {
 			name: exchangeName,
 			active: status
 		}
-		ws.send(ActionCreators.Bot.updateExchange(botSelected!, exchangeUpdated))
+		ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
 	}
 
 	const onUpdate = (values: any) => {
@@ -48,19 +43,16 @@ const Exchanges: React.FC = () => {
 		if (values.passphrase) {
 			const exchangeUpdated: Partial<IBotExchange> = {
 				name: exchangeSelected,
-				key: values.key,
-				secret: values.secret,
-				passphrase: values.passphrase,
+				token: values.token,
 			}
-			ws.send(ActionCreators.Bot.updateExchange(botSelected!, exchangeUpdated))
+			ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
 		}
 		else {
 			const exchangeUpdated: Partial<IBotExchange> = {
 				name: exchangeSelected,
-				key: values.key,
-				secret: values.secret,
+				token: values.token,
 			}
-			ws.send(ActionCreators.Bot.updateExchange(botSelected!, exchangeUpdated))
+			ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
 		}
 	}
 
@@ -129,9 +121,6 @@ const Exchanges: React.FC = () => {
 													dataIndex='keys'
 													key='keys'
 													render={(text, record: any) => (
-														// <Button className='btn btn-dark btn-block waves-effect waves-light' onClick={() => selectExchange(record.name)}>
-														// 	<i className='mdi mdi-information m-0' style={{ fontSize: '10px' }}></i>
-														// </Button>
 														<button type='button' onClick={() => selectExchange(record.name)} className='btn header-item noti-icon waves-effect' data-toggle='fullscreen'>
 															<i className='text-dark mdi mdi-arrow-right-drop-circle-outline m-0' style={{ fontSize: '30px' }}></i>
 														</button>
@@ -148,14 +137,8 @@ const Exchanges: React.FC = () => {
 								<div className='card'>
 									<div className='card-body'>
 										<h4 className='card-title mb-4 font-size-20'>{exchangeSelected}</h4>
-										<Form form={form} layout='vertical' initialValues={{ key: '', secret: '', passphrase: '' }}>
-											<Form.Item name='key' label={<FormattedMessage id='Key' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputKey' /> },]}>
-												<Input />
-											</Form.Item>
-											<Form.Item name='secret' label={<FormattedMessage id='Secret' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputSecret' /> },]}>
-												<Input />
-											</Form.Item>
-											<Form.Item name='passphrase' label={<FormattedMessage id='Passphrase' />} rules={[{ required: false },]}>
+										<Form form={form} layout='vertical' initialValues={{ token: '' }}>
+											<Form.Item name='token' label={<FormattedMessage id='Token' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputToken' /> },]}>
 												<Input />
 											</Form.Item>
 											<Form.Item className='mt-4'>

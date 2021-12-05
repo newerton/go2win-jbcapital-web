@@ -70,16 +70,8 @@ const Sidebar: React.FC = () => {
 									}}><FormattedMessage id='Exchanges' /></a></li>
 									<li><a onClick={() => {
 										btnMenuRemove()
-										history.push('/dashboard/cryptos')
-									}}><FormattedMessage id='Cryptocurrencies' /></a></li>
-									<li><a onClick={() => {
-										btnMenuRemove()
 										history.push('/dashboard/balance')
 									}}><FormattedMessage id='Balances' /></a></li>
-									<li><a onClick={() => {
-										btnMenuRemove()
-										history.push('/dashboard/realtimewatch')
-									}}><FormattedMessage id='RealTimeWatching' /></a></li>
 								</ul>
 							</li>
 							<li>
@@ -112,48 +104,9 @@ const Sidebar: React.FC = () => {
 								<ul className='sub-menu' aria-expanded='false'>
 									<li><a onClick={() => {
 										btnMenuRemove()
-										history.push('/dashboard/open-orders')
-									}}><FormattedMessage id='OpenOrders' /></a></li>
-									<li><a onClick={() => {
-										btnMenuRemove()
 										history.push('/dashboard/history-orders')
 									}}><FormattedMessage id='HistoryOrders' /></a></li>
-									<li><a onClick={() => {
-										btnMenuRemove()
-										history.push('/dashboard/create-orders')
-									}}><FormattedMessage id='CreateManualOrder' /></a></li>
 								</ul>
-							</li>
-							<li>
-								<a onClick={() => {
-									btnMenuRemove()
-									history.push('/dashboard/bots')
-								}} className=' waves-effect'>
-									<i className='mdi mdi-robot'></i>
-									<span><FormattedMessage id='Bots' /></span>
-								</a>
-							</li>
-							{(user?.role === 'admin' || user?.role === 'broker') ?
-								<li>
-									<a onClick={() => {
-										btnMenuRemove()
-										history.push('/dashboard/invite')
-									}} className=' waves-effect'>
-										<i className='mdi mdi-account-plus'></i>
-										<span><FormattedMessage id='Invite' /></span>
-									</a>
-								</li>
-								: <div></div>
-							}
-							<li>
-								<a onClick={() => {
-									btnMenuRemove()
-									history.push('/dashboard')
-								}} className=' waves-effect'>
-								{/* <a onClick={() => history.push('/dashboard/how')} className=' waves-effect'> */}
-									<i className='mdi mdi-help-circle-outline'></i>
-									<span><FormattedMessage id='Help' /></span>
-								</a>
 							</li>
 							<li>
 								<a onClick={() => {
@@ -166,7 +119,6 @@ const Sidebar: React.FC = () => {
 							</li>
 						</ul>
 					</div>
-					{/* <!-- Sidebar --> */}
 				</div>
 			</div>
 		</>

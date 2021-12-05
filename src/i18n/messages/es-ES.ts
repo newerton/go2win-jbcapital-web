@@ -141,6 +141,7 @@ export default {
 		Running: 'Encendido',
 		Stopped: 'Apagado',
 		PleaseInputKey: 'Por favor, ingrese la llave',
+		PleaseInputToken: 'Por favor, ingrese el Token!',
 		Secret: 'Secreta',
 		PleaseInputSecret: 'Por favor, ingrese la llave secreta!',
 		Passphrase: 'Frase de contraseña',

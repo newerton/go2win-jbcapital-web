@@ -1,13 +1,13 @@
-import { IBotData, IServerAction, ServerActionTypes } from 'jbcapital-common'
+import { BotActionTypes, IBotAction, IBotData } from 'jbcapital-common'
 
-export const botData = (state: IBotData | null = null, action: IServerAction): IBotData | null => {
+export const botData = (state: IBotData | null = null, action: IBotAction): IBotData | null => {
 	switch (action.type) {
-		case ServerActionTypes.ListBotData:
+		case BotActionTypes.ListBotData:
 			return {
 				...action.botData,
 			}
 
-		case ServerActionTypes.UpdateBotData:
+		case BotActionTypes.UpdateBotData:
 			if (state === null) {
 				return null
 			}
@@ -42,7 +42,7 @@ export const botData = (state: IBotData | null = null, action: IServerAction): I
 
 			return newState
 		
-		case ServerActionTypes.UnloadBotAllData:
+		case BotActionTypes.UnloadBotAllData:
 			return null
 
 		default:

@@ -5,10 +5,8 @@ import { user } from './user'
 import { orderHistory } from './orderHistory'
 import { openOrders } from './openOrders'
 import { exchanges } from './exchanges'
-import { cryptocurrencies } from './cryptocurrency'
 import { security } from './security'
 import { locale } from './locale'
-import { realTimeWatch } from './realTimeWatch'
 import { admin } from './admin'
 import { broker } from './broker'
 import { alerts } from './alerts'
@@ -17,9 +15,6 @@ import { persistStore, persistReducer } from 'redux-persist'
 import expireIn from 'redux-persist-transform-expire-in'
 import storage from 'redux-persist/lib/storage'
 import { Security } from '../models/security'
-import { botSelected } from './botSelected'
-import { cryptoSelected } from './cryptoSelected'
-import { strSelected } from './strSelected'
 
 const expireTime = timeSpan('180m') // expire in 2h
 const expirationKey = 'expirationKeyjbcapitalsp'
@@ -30,15 +25,10 @@ const reducers = combineReducers<IState>({
 	openOrders,
 	orderHistory,
 	exchanges,
-	cryptocurrencies,
 	security,
 	locale,
-	botSelected,
-	realTimeWatch,
 	admin,
 	alerts,
-	cryptoSelected,
-	strSelected,
 	broker,
 })
 
@@ -59,13 +49,8 @@ const initialState: IState = {
 	exchanges: [],
 	security: new Security(),
 	locale: 'pt-BR',
-	botSelected: null,
-	cryptocurrencies: [],
-	realTimeWatch: false,
 	admin: null,
 	alerts: [],
-	cryptoSelected: null,
-	strSelected: null,
 	broker: null,
 }
 
