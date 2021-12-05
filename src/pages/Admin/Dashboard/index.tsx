@@ -8,7 +8,6 @@ import DashboarAdmindHome from './DashboardAdminHome'
 import UsersAdmin from './UsersAdmin'
 import Alerts from './Alerts'
 import AdminTools from './Tools'
-import UsersBots from './UsersBots'
 import BrokersAdmin from './Brokers'
 
 const AdminDashboard: React.FC = () => {
@@ -32,7 +31,6 @@ const AdminDashboard: React.FC = () => {
 						<Route path='/admin/dashboard/users' exact component={UsersAdmin} />
 						<Route path='/admin/dashboard/alerts' exact component={Alerts} />
 						<Route path='/admin/dashboard/tools' exact component={AdminTools} />
-						<Route path='/admin/dashboard/usersbots' exact component={UsersBots} />
 						<Route path='/admin/dashboard/brokers' exact component={BrokersAdmin} />
 					</Switch>
 				</div>

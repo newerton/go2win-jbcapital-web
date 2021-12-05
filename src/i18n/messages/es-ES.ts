@@ -114,7 +114,7 @@ export default {
 		ProfitToday: 'Lucro obtenido hoy',
 		AllYourProfitCustody: 'Todas las ganancias se mantienen en custodia con las exchanges utilizadas a través de nuestra plataforma',
 		RechargeBot: 'Recarga tu Bot',
-		AvoidBlockBot: 'Evite interrupciones en su robot. Su saldo es inferior a 10 USDT. Recarga y sigue disfrutando de nuestra tecnología generando beneficios. Si su saldo es inferior a 2 USDT, su robot se apagará automáticamente hasta que se realice una recarga.',
+		AvoidBlockBot: 'Evite interrupciones en su robot. Su saldo es inferior a 30 USDT. Recarga y sigue disfrutando de nuestra tecnología generando beneficios. Si su saldo es inferior a 2 USDT, su robot se apagará automáticamente hasta que se realice una recarga.',
 		SendUSDTWallet: 'Envíe USDT a la billetera siguiente a través de la red TRC20',
 		SuggestedValue: 'Valor sugerido: ',
 		BasedProfits30Days: ' USDT, basado en sus ganancias durante los últimos 30 días',

@@ -180,10 +180,10 @@ const DHeader: React.FC = () => {
 									history.push('/dashboard')
 								}} className='logo logo-light'>
 									<span className='logo-sm'>
-										<img src={LogoSmImg} alt='' height='20' />
+										<img src={LogoSmImg} alt='' height='40' />
 									</span>
 									<span className='logo-lg'>
-										<img src={LogoImg} alt='' height='40' />
+										<img src={LogoImg} alt='' height='60' />
 									</span>
 								</a>
 							</div>

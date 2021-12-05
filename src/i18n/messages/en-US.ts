@@ -115,7 +115,7 @@ export default {
 		ProfitToday: 'Profit obtained today',
 		AllYourProfitCustody: 'All profits are held in custody with the exchanges used by our platform',
 		RechargeBot: 'Recharge your Bot',
-		AvoidBlockBot: 'Avoid interruptions on your robot. Your balance is less than 10 USDT. Reload and keep enjoying our technology by generating profits. If your balance goes below 2 USDT your robot will automatically shut down until a recharge is performed.',
+		AvoidBlockBot: 'Avoid interruptions on your robot. Your balance is less than 30 USDT. Reload and keep enjoying our technology by generating profits. If your balance goes below 2 USDT your robot will automatically shut down until a recharge is performed.',
 		SendUSDTWallet: 'Send USDT to the wallet below through the TRC20 network',
 		SuggestedValue: 'Suggested value: ',
 		BasedProfits30Days: ' USDT, based on your profits for the last 30 days',

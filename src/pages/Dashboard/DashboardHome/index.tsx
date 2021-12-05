@@ -79,7 +79,7 @@ const DashboardHome: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-xl-3'>
+						<div className='col-xl-4'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
@@ -141,8 +141,8 @@ const DashboardHome: React.FC = () => {
 								</div>
 							</div>
 						</div>
-						<div className='col-xl-6'>
-							{(round(user?.wallet?.balance!, 2) < 10 && user?.addressTRX && amount !== 0 && qrCodeUrl !== '') ?
+						<div className='col-xl-8'>
+							{(round(user?.wallet?.balance!, 2) < 30 && user?.addressTRX && amount !== 0 && qrCodeUrl !== '') ?
 								<div className='card'>
 									<div className='card-body'>
 										<h4 className='card-title mb-4 font-size-20'><FormattedMessage id='RechargeBot' /></h4>

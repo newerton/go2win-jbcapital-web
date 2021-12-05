@@ -30,7 +30,7 @@ const Deposit: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-md-12 col-xl-9'>
+						<div className='col-md-12 col-xl-12'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>

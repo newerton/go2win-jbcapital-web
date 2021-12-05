@@ -114,7 +114,7 @@ export default {
 		ProfitToday: 'Lucro obtido hoje',
 		AllYourProfitCustody: 'Todo lucro está custodiado junto as exchanges utilizadas através de nossa plataforma',
 		RechargeBot: 'Efetue uma recarga',
-		AvoidBlockBot: 'Evite bloqueios no seu robô. Seu saldo está inferior a 10 USDT. Faça uma recarga e continue aproveitando nossa tecnologia e gerando lucros. Caso seu saldo fique abaixo de 2 USDT o seu robô será automaticamente desligado até que uma recarga seja realizada.',
+		AvoidBlockBot: 'Evite bloqueios no seu robô. Seu saldo está inferior a 30 USDT. Faça uma recarga e continue aproveitando nossa tecnologia e gerando lucros. Caso seu saldo fique abaixo de 2 USDT o seu robô será automaticamente desligado até que uma recarga seja realizada.',
 		SendUSDTWallet: 'Envie USDT para a wallet abaixo através da rede TRC20',
 		SuggestedValue: 'Valor sugerido: ',
 		BasedProfits30Days: ' USDT, com base nos seus lucros dos últimos 30 dias',

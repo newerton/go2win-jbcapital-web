@@ -34,7 +34,7 @@ const Routes: React.FC = () => {
 			<Route path='/emailconfirmed' exact component={EmailConfirmed} />
 			<Route path='/pending' exact component={Pending} />
 			<Route path='/admin' component={Admin} />
-			<Route path='/broker' component={Broker} />
+			{/* <Route path='/broker' component={Broker} /> */}
 			<PrivateRoute path='/dashboard' component={Dashboard} />
 		</Switch>
 	)

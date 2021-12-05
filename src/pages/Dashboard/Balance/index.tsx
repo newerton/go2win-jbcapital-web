@@ -25,7 +25,7 @@ const Balance: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-md-12 col-xl-9'>
+						<div className='col-md-12 col-xl-12'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
@@ -71,25 +71,6 @@ const Balance: React.FC = () => {
 																			}
 																		</tr>
 																		<tr>
-																			<td scope='col'><FormattedMessage id='USDFutures' /></td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{(b.usdtFutures).toFixed(2)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{(b.usdtFutures).toFixed(2)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
 																			<td scope='col'>BTC</td>
 																			{balances ?
 																				balances.map((b) => {
@@ -106,120 +87,6 @@ const Balance: React.FC = () => {
 																					)
 																				})
 																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
-																			<td scope='col'><FormattedMessage id='BTCFutures' /></td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{b.btcFutures.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{b.btcFutures.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
-																			<td scope='col'>ETH</td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{b.eth.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{b.eth.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
-																			<td scope='col'>BNB</td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{b.bnb.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{b.bnb.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
-																			<td scope='col'>CHZ</td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{b.chz.toFixed(8)}</td>
-																					)
-																				})
-																				: <tr></tr>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{b.chz.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
-																			<td scope='col'>LINK</td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{b.link.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{b.link.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
-																			<td scope='col'>ADA</td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{b.ada.toFixed(8)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{b.ada.toFixed(8)}</td>
-																					)
-																				})
-																				: <tr></tr>
 																			}
 																		</tr>
 																	</tbody>

@@ -96,21 +96,6 @@ const Sidebar: React.FC = () => {
 							<li>
 								<a onClick={() => {
 									btnMenuRemove()
-									history.push('/dashboard')
-								}} className='has-arrow waves-effect'>
-									<i className='mdi mdi-file'></i>
-									<span><FormattedMessage id='Orders' /></span>
-								</a>
-								<ul className='sub-menu' aria-expanded='false'>
-									<li><a onClick={() => {
-										btnMenuRemove()
-										history.push('/dashboard/history-orders')
-									}}><FormattedMessage id='HistoryOrders' /></a></li>
-								</ul>
-							</li>
-							<li>
-								<a onClick={() => {
-									btnMenuRemove()
 									history.push('/logout')
 								}} className=' waves-effect'>
 									<i className='bx bx-power-off'></i>

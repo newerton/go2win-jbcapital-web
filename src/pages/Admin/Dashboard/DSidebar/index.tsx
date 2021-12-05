@@ -58,16 +58,6 @@ const { user } = useSelector((state: IState) => state)
 							</li>
 							<li>
 								<a onClick={() => {
-									ws.send(ActionCreators.Admin.requestUsersBots())
-									btnMenuRemove()
-									history.push('/admin/dashboard/usersbots')
-								}} className=' waves-effect'>
-									<i className='mdi mdi-robot'></i>
-									<span><FormattedMessage id='UsersBots' /></span>
-								</a>
-							</li>
-							<li>
-								<a onClick={() => {
 									ws.send(ActionCreators.Admin.requestUsers())
 									btnMenuRemove()
 									history.push('/admin/dashboard/brokers')

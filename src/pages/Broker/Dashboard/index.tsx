@@ -24,11 +24,11 @@ const BrokerDashboard: React.FC = () => {
 		return <Redirect to='/login' />
 	}
 
-	if (!botData && !request) {
-		setRequest(true)
-		ws.send(ActionCreators.Broker.requestStatement())
-		ws.send(ActionCreators.Bot.getBotAllData(user.exchanges[0].botExchangeId))
-	}
+	// if (!botData && !request) {
+	// 	setRequest(true)
+	// 	ws.send(ActionCreators.Broker.requestStatement())
+	// 	ws.send(ActionCreators.Bot.getBotAllData(user.exchanges[0].botExchangeId))
+	// }
 
 	return (
 		<>

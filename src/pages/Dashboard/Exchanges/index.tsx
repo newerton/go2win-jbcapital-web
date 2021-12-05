@@ -39,20 +39,11 @@ const Exchanges: React.FC = () => {
 
 	const onUpdate = (values: any) => {
 
-		if (values.passphrase) {
-			const exchangeUpdated: Partial<IBotExchange> = {
-				name: exchangeSelected,
-				token: values.token,
-			}
-			ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
+		const exchangeUpdated: Partial<IBotExchange> = {
+			name: exchangeSelected,
+			token: values.token,
 		}
-		else {
-			const exchangeUpdated: Partial<IBotExchange> = {
-				name: exchangeSelected,
-				token: values.token,
-			}
-			ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
-		}
+		ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
 	}
 
 	const [form] = Form.useForm()
