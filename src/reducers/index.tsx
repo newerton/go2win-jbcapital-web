@@ -4,7 +4,6 @@ import { botData } from './botData'
 import { user } from './user'
 import { orderHistory } from './orderHistory'
 import { openOrders } from './openOrders'
-import { exchanges } from './exchanges'
 import { security } from './security'
 import { locale } from './locale'
 import { admin } from './admin'
@@ -24,7 +23,6 @@ const reducers = combineReducers<IState>({
 	botData,
 	openOrders,
 	orderHistory,
-	exchanges,
 	security,
 	locale,
 	admin,
@@ -46,7 +44,6 @@ const initialState: IState = {
 	botData: null,
 	openOrders: [],
 	orderHistory: [],
-	exchanges: [],
 	security: new Security(),
 	locale: 'pt-BR',
 	admin: null,
