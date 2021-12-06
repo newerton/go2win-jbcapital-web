@@ -10,6 +10,7 @@ const Balance: React.FC = () => {
 
 	const balances = botData?.balances.filter(item => item.exchangeName !== 'TOTAL')
 	const balancesTotal = botData?.balances.filter(item => item.exchangeName === 'TOTAL')
+	const balanceBinary = botData?.balances.filter(item => item.exchangeName === 'binary')[0]
 
 	return (
 		<>
@@ -52,25 +53,6 @@ const Balance: React.FC = () => {
 																	</thead>
 																	<tbody>
 																		<tr>
-																			<td scope='col'>USD</td>
-																			{balances ?
-																				balances.map((b) => {
-																					return (
-																						<td scope='col'>{(b.usd + b.usdt).toFixed(2)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																			{balancesTotal ?
-																				balancesTotal.map((b) => {
-																					return (
-																						<td scope='col' className='font-weight-bold'>{(b.usd + b.usdt).toFixed(2)}</td>
-																					)
-																				})
-																				: <td></td>
-																			}
-																		</tr>
-																		<tr>
 																			<td scope='col'>BTC</td>
 																			{balances ?
 																				balances.map((b) => {
@@ -93,6 +75,19 @@ const Balance: React.FC = () => {
 																</table>
 															</div>
 														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div className='row'>
+										<div className='col-12 text-center'>
+											<div className='card'>
+												<div className='card-body'>
+													<div className='col-12 text-center'>
+														<p className='text-muted font-weight-medium mt-1 mb-0'>
+															<FormattedMessage id='BalanceInBinaryUSD' /> {balanceBinary?.usd}
+														</p>
 													</div>
 												</div>
 											</div>

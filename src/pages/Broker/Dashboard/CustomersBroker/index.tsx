@@ -53,7 +53,6 @@ const CustomersBroker: React.FC = () => {
 																<div className='table-responsive mt-0'>
 																	<Table dataSource={broker?.customers}>
 																		<Column title={<FormattedMessage id='Name' />} dataIndex='name' key='name' />
-																		<Column title={<FormattedMessage id='Bot' />} dataIndex='botId' key='botId' />
 																		<Column title={<FormattedMessage id='Email' />} dataIndex='email' key='email' />
 																		<Column title={<FormattedMessage id='Phone' />} dataIndex='phone' key='phone' />
 																		<Column title={<FormattedMessage id='PendingPayment' />} dataIndex='pendingPayment' key='pendingPayment' render={(flag: boolean) => {

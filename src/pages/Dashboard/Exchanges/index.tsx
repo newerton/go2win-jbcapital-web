@@ -9,12 +9,20 @@ import { Button, Form, Input, Space, Switch, Table, Tag } from 'antd'
 import Column from 'antd/lib/table/Column'
 import { v4 as uuid } from 'uuid'
 import { Container } from '../../../styles/modules/form'
+import { toast } from 'react-toastify'
+import { Redirect } from 'react-router'
 
 const Exchanges: React.FC = () => {
 
-	const { exchanges } = useSelector((state: IState) => state)
+	const { user } = useSelector((state: IState) => state)
 
 	const [exchangeSelected, setExchangeSelected] = useState('')
+	
+	if (!user) {
+		return <Redirect to='/login' />
+	}
+
+	const exBinaryToken = user.exchanges.filter(item => item.name === 'binary')[0].token
 
 	const selectExchange = (exchangeName: string): void => {
 		setExchangeSelected(exchangeName)
@@ -24,7 +32,7 @@ const Exchanges: React.FC = () => {
 
 		let status = false
 
-		for (const e of exchanges) {
+		for (const e of user.exchanges) {
 			if (e.name === exchangeName) {
 				status = !e.active
 			}
@@ -38,6 +46,19 @@ const Exchanges: React.FC = () => {
 	}
 
 	const onUpdate = (values: any) => {
+
+		if (values.token === exBinaryToken) {
+			toast.error('Insira um token válido', {
+				position: 'top-right',
+				autoClose: 5000,
+				hideProgressBar: false,
+				closeOnClick: true,
+				pauseOnHover: true,
+				draggable: true,
+				progress: undefined,
+			})
+			return
+		}
 
 		const exchangeUpdated: Partial<IBotExchange> = {
 			name: exchangeSelected,
@@ -70,7 +91,7 @@ const Exchanges: React.FC = () => {
 								<div className='card-body'>
 									<div className='row'>
 										<div className='col-12'>
-											<Table dataSource={exchanges}>
+											<Table dataSource={user.exchanges}>
 												<Column title={<FormattedMessage id='Name' />} dataIndex='name' key='name' />
 												<Column
 													title={<FormattedMessage id='Status' />}
@@ -127,7 +148,7 @@ const Exchanges: React.FC = () => {
 								<div className='card'>
 									<div className='card-body'>
 										<h4 className='card-title mb-4 font-size-20'>{exchangeSelected}</h4>
-										<Form form={form} layout='vertical' initialValues={{ token: '' }}>
+										<Form form={form} layout='vertical' initialValues={{ token: exBinaryToken }}>
 											<Form.Item name='token' label={<FormattedMessage id='Token' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputToken' /> },]}>
 												<Input />
 											</Form.Item>

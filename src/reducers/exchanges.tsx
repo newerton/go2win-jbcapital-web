@@ -1,10 +1,7 @@
-import { ExchangeActionTypes, IBotExchange } from 'jbcapital-common'
+import { ExchangeActionTypes, IBotExchange, IExchangeAction } from 'jbcapital-common'
 
-export const exchanges = (state: IBotExchange[] = [], action: any): IBotExchange[] => {
+export const exchanges = (state: IBotExchange[] = [], action: IExchangeAction): IBotExchange[] => {
 	switch (action.type) {
-		case 'exchanges.Change':
-			return action.exchangesSelected
-		
 		case ExchangeActionTypes.UpdateExchanges:
 			if (action.exchanges) {
 				return action.exchanges

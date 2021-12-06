@@ -12,6 +12,5 @@ export const Logout: React.FC = () => {
 	dispatch(ActionCreators.Exchanges.unload())
 	dispatch(ActionCreators.Alert.unload())
 	dispatch(ActionCreators.Admin.unload())
-	dispatch({ type: 'exchanges.Change', exchangesSelected: [] })
 	return <Redirect to='/admin' />
 }

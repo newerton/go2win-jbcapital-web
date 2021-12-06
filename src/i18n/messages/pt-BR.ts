@@ -218,5 +218,6 @@ export default {
 		PayedBy: 'Pago por',
 		PaymentDone: 'Dar Baixa no Pagamento',
 		IPExchanges: 'Ao criar suas APIs na exchanges, não esqueça de incluir os IPs da JBCapital para maior segurança das transações e evitar interrupções nas operações da JBCapital: 54.194.28.28, 34.247.248.44 e 99.81.13.123',
+		BalanceInBinaryUSD: 'Seu Saldo em USD: '
 	}
 }

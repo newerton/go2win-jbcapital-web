@@ -11,6 +11,5 @@ export const Logout: React.FC = () => {
 	dispatch(ActionCreators.Bot.unloadBotAllData())
 	dispatch(ActionCreators.Exchanges.unload())
 	dispatch(ActionCreators.Alert.unload())
-	dispatch({ type: 'exchanges.Change', exchangesSelected: [] })
 	return <Redirect to='/login' />
 }
