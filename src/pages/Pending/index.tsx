@@ -16,16 +16,23 @@ const Pending: React.FC = () => {
 		return <Redirect to='/login' />
 	}
 
-	let amount = 0
+	let feeAmount = 0
+	let initAmount = 0
+	let totalAmount = 0
 	const qrCodeUrlBase = 'https://chart.googleapis.com/chart?chs=200x200&chld=M%7C0&cht=qr&chl='
 	let qrCodeUrl = ''
 	if (user && user.wallet && user.wallet.statement && user.wallet.statement.length > 0 && user.addressTRX) {
 		for (const st of user.wallet.statement) {
 			if (!st.hash) {
-				amount = st.amount
+				initAmount = st.amount
 				qrCodeUrl = qrCodeUrlBase + encodeURIComponent(user.addressTRX)
 			}
+			if (st.type === 'Subscription Fee') {
+				feeAmount = st.amount * (-1)
+			}
 		}
+		initAmount = initAmount - feeAmount
+		totalAmount = initAmount + feeAmount
 	}
 
 	return (
@@ -47,11 +54,13 @@ const Pending: React.FC = () => {
 								</div>
 								<div className='card-body pt-5'>
 									<div className='p-2'>
-										{(user.addressTRX !== '' && amount !== 0 && qrCodeUrl !== '') ?
+										{(user.addressTRX !== '' && initAmount !== 0 && qrCodeUrl !== '') ?
 											<div className='mt-2'>
 												<h4 className='card-title mb-4 font-size-20'><FormattedMessage id='InitialDepositAndAnnuity' /></h4>
 												<p className='mr-2 font-size-16 mt-3'><FormattedMessage id='SendUSDTWalletInitial' /></p>
-												<p className='mr-2 font-size-14 mt-1'><FormattedMessage id='SuggestedValue' />{amount.toFixed(2)} USDT</p>
+												<p className='mr-2 font-size-14 mt-1'><FormattedMessage id='FeeValue' />{feeAmount.toFixed(2)} USDT</p>
+												<p className='mr-2 font-size-14 mt-1'><FormattedMessage id='SuggestedInitialValue' />{initAmount.toFixed(2)} USDT</p>
+												<p className='mr-2 font-size-14 mt-1'><FormattedMessage id='SuggestedTotal' />{totalAmount.toFixed(2)} USDT</p>
 												<p className='mr-2 mt-1 text-center'><img src={Usdt} alt='Usdt' height='50' /></p>
 												<p className='mr-2 mt-1 text-center'><img src={qrCodeUrl} alt='QR Code' height='100' /></p>
 												<p className='mr-2 font-size-14 mt-2 text-center font-weight-bold'>{user.addressTRX}</p>
