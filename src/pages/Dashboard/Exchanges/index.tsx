@@ -17,6 +17,16 @@ const Exchanges: React.FC = () => {
 	const { user } = useSelector((state: IState) => state)
 
 	const [exchangeSelected, setExchangeSelected] = useState('')
+	const [binarySetup, setBinarySetup] = useState(() => {
+		if (user) {
+			for (const e of user.exchanges) {
+				if (e.name === 'binary') {
+					return e.active
+				}
+			}
+		}
+		return false
+	})
 	
 	if (!user) {
 		return <Redirect to='/login' />
@@ -37,6 +47,7 @@ const Exchanges: React.FC = () => {
 				status = !e.active
 			}
 		}
+		setBinarySetup(status)
 		
 		const exchangeUpdated: Partial<IBotExchange> = {
 			name: exchangeName,
@@ -172,6 +183,25 @@ const Exchanges: React.FC = () => {
 							}
 						</div>
 					</div>
+					{binarySetup ?
+						<div className='row'>
+							<div className='col-12'>
+								<div className='card'>
+									<div className='card-body'>
+										<div className='row'>
+											<div className='col-12'>
+												<div className='text-center'>
+													<div className='mt-3 '>
+														<p className='text-body'><FormattedMessage id='ExchangesSetupSuccess' /></p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					: <div></div>}
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>
 							<div className='col'>

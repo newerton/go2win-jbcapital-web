@@ -9,8 +9,8 @@ const DashboardBrokerHome: React.FC = () => {
 	const { user, botData, broker } = useSelector((state: IState) => state)
 
 	let allProfit = 0
-	if (botData && botData.profitBot && botData.profitBot.latWAvgPrice && botData.profitBot.latWAvgPrice[botData?.profitBot?.latWAvgPrice.length - 1]) {
-		allProfit = botData.profitBot.latWAvgPrice[botData?.profitBot.latWAvgPrice.length - 1].amount
+	if (botData && botData.profitBot && botData.profitBot.idx100 && botData.profitBot.idx100[botData?.profitBot?.idx100.length - 1]) {
+		allProfit = botData.profitBot.idx100[botData?.profitBot.idx100.length - 1].amount
 	}
 
 	let profitCustomers = 0

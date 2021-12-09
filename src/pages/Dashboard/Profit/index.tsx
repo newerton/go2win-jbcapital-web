@@ -13,7 +13,7 @@ const Profit: React.FC = () => {
 
 	const { locale, botData } = useSelector((state: IState) => state)
 
-	const chartData = botData?.profitBot.latWAvgPrice?.filter(item =>
+	const chartData = botData?.profitBot.idx100?.filter(item =>
 		item.date !== 'TOTAL' && (new Date(item.date)) >= new Date(Date.now() - timeSpan('20d')))
 	if (chartData) {
 		chartData.sort((a, b) => {
@@ -80,15 +80,15 @@ const Profit: React.FC = () => {
 													<div className='timeline-count mt-2'>
 														<div className='row'>
 															<div className='table-responsive mt-0'>
-																<Table dataSource={botData?.profitBot.latWAvgPrice}
+																<Table dataSource={botData?.profitBot.idx100}
 																	summary={() => {
 																		return (
 																			<>
 																				<Table.Summary.Row>
 																					<Table.Summary.Cell index={0} className='font-weight-bold'><FormattedMessage id='Total' /></Table.Summary.Cell>
-																					{botData?.profitBot.latWAvgPrice ?
+																					{botData?.profitBot.idx100 ?
 																						<Table.Summary.Cell index={1} className='font-weight-bold'>
-																							{botData?.profitBot.latWAvgPrice[botData?.profitBot.latWAvgPrice.length - 1].amount.toFixed(2)}
+																							{botData?.profitBot.idx100[botData?.profitBot.idx100.length - 1].amount.toFixed(2)}
 																						</Table.Summary.Cell>
 																						: <div></div>}
 																				</Table.Summary.Row>

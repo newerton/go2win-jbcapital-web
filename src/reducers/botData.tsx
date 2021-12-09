@@ -36,10 +36,6 @@ export const botData = (state: IBotData | null = null, action: IBotAction): IBot
 				newState.profitBot = action.botData.profitBot
 			}
 
-			if (action.botData.realTimeWatch) {
-				newState.realTimeWatch = [...action.botData.realTimeWatch, ...state.realTimeWatch]
-			}
-
 			return newState
 		
 		case BotActionTypes.UnloadBotAllData:

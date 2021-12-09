@@ -25,11 +25,11 @@ const DashboardHome: React.FC = () => {
 	}
 
 	let allProfit = 0
-	if (botData && botData.profitBot && botData.profitBot.latWAvgPrice && botData.profitBot.latWAvgPrice[botData?.profitBot?.latWAvgPrice.length - 1]) {
-		allProfit = botData.profitBot.latWAvgPrice[botData?.profitBot.latWAvgPrice.length - 1].amount
+	if (botData && botData.profitBot && botData.profitBot.idx100 && botData.profitBot.idx100[botData?.profitBot?.idx100.length - 1]) {
+		allProfit = botData.profitBot.idx100[botData?.profitBot.idx100.length - 1].amount
 	}
 	let profitToday = 0
-	const chartData = botData?.profitBot.latWAvgPrice?.filter(item =>
+	const chartData = botData?.profitBot.idx100?.filter(item =>
 		item.date !== 'TOTAL' && (new Date(item.date)) >= new Date(Date.now() - timeSpan('7d')))
 	if (chartData) {
 		chartData.sort((a, b) => {

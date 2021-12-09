@@ -226,5 +226,6 @@ export default {
 		ChangeTokenTrade: 'Change Token Trade',
 		TokenTrade: 'Token Trade',
 		Change: 'Change',
+		ExchangesSetupSuccess: 'Exchange API setup successfully',
 	}
 }

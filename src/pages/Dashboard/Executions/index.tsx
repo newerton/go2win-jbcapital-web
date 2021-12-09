@@ -10,38 +10,23 @@ const Executions: React.FC = () => {
 
 	const ordersWebArray: IOrderWeb[] = []
 	let order: IOrderWeb = new OrderWeb()
-	const matchsIncluded: string[] = []
 
-	// if (botData) {
-	// 	const ordersFiltered = botData.orders.filter(item => item.strategy !== 'manual')
-	// 	for (const o of ordersFiltered) {
-	// 		if (!matchsIncluded.includes(o.matchId!)) {
-	// 			if (o.side === 'sell') {
-	// 				order.sell.push(o)
-	// 			} else {
-	// 				order.buy.push(o)
-	// 			}
-	// 			for (const or of ordersFiltered) {
-	// 				if (o.matchId === or.matchId && o.orderId !== or.orderId) {
-	// 					if (or.side === 'sell') {
-	// 						order.sell.push(or)
-	// 					} else {
-	// 						order.buy.push(or)
-	// 					}
-	// 				}
-	// 			}
-	// 			matchsIncluded.push(o.matchId!)
-	// 			order.matchId = o.matchId
-	// 			order.createdAt = o.createdAt
-	// 			order.strategy = o.strategy
-	// 			if (o.profit) {
-	// 				order.profit = o.profit
-	// 			}
-	// 			ordersWebArray.push(order)
-	// 			order = new OrderWeb()
-	// 		}
-	// 	}
-	// }
+	if (botData) {
+		for (const o of botData.orders) {
+			if (o.actionType === 'sell') {
+				order.profit = o.profitUsd
+				order.transactionTime = o.transactionTime
+				order.sell.push(o)
+				for (const o2 of botData.orders) {
+					if (o2.actionType === 'buy' && o2.transactionId === o.referenceId) {
+						order.buy.push(o2)
+					}
+				}
+				ordersWebArray.push(order)
+				order = new OrderWeb()
+			}
+		}
+	}
 
 	return (
 		<>
@@ -66,14 +51,13 @@ const Executions: React.FC = () => {
 												<div className='row'>
 													<div className='col-12'>
 														<p className='text-muted font-weight-bold mt-1 mb-0'>
-															<FormattedMessage id='Date' />: {new Date(o.createdAt!).toLocaleString(locale)} - <FormattedMessage id='BotId' />: {o.matchId} - <FormattedMessage id='Strategy' />: {o.strategy} - <FormattedMessage id='Profit' />: {o.profit}
+															<FormattedMessage id='Date' />: {new Date(o.transactionTime!).toLocaleString(locale)} - <FormattedMessage id='Profit' />: {o.profit} USD
 														</p>
 														{o.sell ? (
 															o.sell.map((s) => {
 																return (
 																	<p className='mt-1 mb-0'>
-																		<FormattedMessage id='AskSide' /> {s.exchangeName}: {s.symbol} - {s.amount} - {s.price} -{' '}
-																		{s.exchangeStatus} -{' '} {new Date(s.createdAt!).toLocaleString(locale)}
+																		<FormattedMessage id='AskSide' />: {s.longCode}{' '} - {s.transactionId}: {s.amount} BTC
 																	</p>
 																)
 															})
@@ -84,8 +68,7 @@ const Executions: React.FC = () => {
 															o.buy.map((b) => {
 																return (
 																	<p className='mt-1 mb-0'>
-																		<FormattedMessage id='BidSide' /> {b.exchangeName}: {b.symbol} - {b.amount} - {b.price} -{' '}
-																		{b.exchangeStatus} -{' '} {new Date(b.createdAt!).toLocaleString(locale)}
+																		<FormattedMessage id='BidSide' />: {b.longCode}{' '} - {b.transactionId}: {b.amount} BTC
 																	</p>
 																)
 															})
