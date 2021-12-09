@@ -54,7 +54,7 @@ const Pending: React.FC = () => {
 								</div>
 								<div className='card-body pt-5'>
 									<div className='p-2'>
-										{(user.addressTRX !== '' && initAmount !== 0 && qrCodeUrl !== '') ?
+										{(user.addressTRX !== '' && totalAmount !== 0 && qrCodeUrl !== '') ?
 											<div className='mt-2'>
 												<h4 className='card-title mb-4 font-size-20'><FormattedMessage id='InitialDepositAndAnnuity' /></h4>
 												<p className='mr-2 font-size-16 mt-3'><FormattedMessage id='SendUSDTWalletInitial' /></p>

@@ -12,36 +12,36 @@ const Executions: React.FC = () => {
 	let order: IOrderWeb = new OrderWeb()
 	const matchsIncluded: string[] = []
 
-	if (botData) {
-		const ordersFiltered = botData.orders.filter(item => item.strategy !== 'manual')
-		for (const o of ordersFiltered) {
-			if (!matchsIncluded.includes(o.matchId!)) {
-				if (o.side === 'sell') {
-					order.sell.push(o)
-				} else {
-					order.buy.push(o)
-				}
-				for (const or of ordersFiltered) {
-					if (o.matchId === or.matchId && o.orderId !== or.orderId) {
-						if (or.side === 'sell') {
-							order.sell.push(or)
-						} else {
-							order.buy.push(or)
-						}
-					}
-				}
-				matchsIncluded.push(o.matchId!)
-				order.matchId = o.matchId
-				order.createdAt = o.createdAt
-				order.strategy = o.strategy
-				if (o.profit) {
-					order.profit = o.profit
-				}
-				ordersWebArray.push(order)
-				order = new OrderWeb()
-			}
-		}
-	}
+	// if (botData) {
+	// 	const ordersFiltered = botData.orders.filter(item => item.strategy !== 'manual')
+	// 	for (const o of ordersFiltered) {
+	// 		if (!matchsIncluded.includes(o.matchId!)) {
+	// 			if (o.side === 'sell') {
+	// 				order.sell.push(o)
+	// 			} else {
+	// 				order.buy.push(o)
+	// 			}
+	// 			for (const or of ordersFiltered) {
+	// 				if (o.matchId === or.matchId && o.orderId !== or.orderId) {
+	// 					if (or.side === 'sell') {
+	// 						order.sell.push(or)
+	// 					} else {
+	// 						order.buy.push(or)
+	// 					}
+	// 				}
+	// 			}
+	// 			matchsIncluded.push(o.matchId!)
+	// 			order.matchId = o.matchId
+	// 			order.createdAt = o.createdAt
+	// 			order.strategy = o.strategy
+	// 			if (o.profit) {
+	// 				order.profit = o.profit
+	// 			}
+	// 			ordersWebArray.push(order)
+	// 			order = new OrderWeb()
+	// 		}
+	// 	}
+	// }
 
 	return (
 		<>

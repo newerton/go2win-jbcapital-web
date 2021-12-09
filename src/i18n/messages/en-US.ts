@@ -223,5 +223,8 @@ export default {
 		SuggestedInitialValue: 'Suggested initial amount: ',
 		FeeValue: 'Annual fee amount: ',
 		SuggestedTotal: 'Total: ',
+		ChangeTokenTrade: 'Change Token Trade',
+		TokenTrade: 'Token Trade',
+		Change: 'Change',
 	}
 }

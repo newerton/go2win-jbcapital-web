@@ -222,5 +222,8 @@ export default {
 		SuggestedInitialValue: 'Sugerencia de depósito inicial: ',
 		FeeValue: 'Valor de la anualidad: ',
 		SuggestedTotal: 'Total: ',
+		ChangeTokenTrade: 'Cambiar Token Trade',
+		TokenTrade: 'Token de Trade',
+		Change: 'Cambiar',
 	},
 }

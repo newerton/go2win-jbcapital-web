@@ -11,49 +11,44 @@ const AdminTools: React.FC = () => {
 	const sendTempAccess = async (): Promise<void> => {
 		const row = (await form.validateFields())
 		ws.send(ActionCreators.Admin.temporaryAccess(row.email))
-		form.resetFields()
-		form2.resetFields()
-		form3.resetFields()
-		form4.resetFields()
-		form5.resetFields()
+		resetForms()
 	}
 	const defineBroker = async (): Promise<void> => {
 		const row = (await form2.validateFields())
 		ws.send(ActionCreators.Admin.defineBroker(row.email, row.inviteCode))
-		form.resetFields()
-		form2.resetFields()
-		form3.resetFields()
-		form4.resetFields()
-		form5.resetFields()
+		resetForms()
 	}
 	const undefineBroker = async (): Promise<void> => {
 		const row = (await form3.validateFields())
 		ws.send(ActionCreators.Admin.undefineBroker(row.email))
-		form.resetFields()
-		form2.resetFields()
-		form3.resetFields()
-		form4.resetFields()
-		form5.resetFields()
+		resetForms()
 	}
 
 	const processBrokerWithdraw = async (): Promise<void> => {
 		const row = (await form4.validateFields())
 		ws.send(ActionCreators.Admin.processBrokerWithdraw(row.paymentId, row.hash, row.transactionFee))
-		form.resetFields()
-		form2.resetFields()
-		form3.resetFields()
-		form4.resetFields()
-		form5.resetFields()
+		resetForms()
 	}
 
 	const releaseAnnuity = async (): Promise<void> => {
 		const row = (await form5.validateFields())
 		ws.send(ActionCreators.Admin.annuityFree(row.email))
+		resetForms()
+	}
+
+	const changeTokenTrade = async (): Promise<void> => {
+		const row = (await form6.validateFields())
+		ws.send(ActionCreators.Admin.changeTokenTrade(row.token))
+		resetForms()
+	}
+
+	const resetForms = async (): Promise<void> => {
 		form.resetFields()
 		form2.resetFields()
 		form3.resetFields()
 		form4.resetFields()
 		form5.resetFields()
+		form6.resetFields()
 	}
 
 	const [form] = Form.useForm()
@@ -61,6 +56,7 @@ const AdminTools: React.FC = () => {
 	const [form3] = Form.useForm()
 	const [form4] = Form.useForm()
 	const [form5] = Form.useForm()
+	const [form6] = Form.useForm()
 
 	return (
 		<>
@@ -71,6 +67,34 @@ const AdminTools: React.FC = () => {
 							<div className='page-title-box d-flex align-items-center justify-content-between'>
 								<h4 className='page-title mb-0 font-size-18'><FormattedMessage id='Tools' /></h4>
 								<div className='page-title-right'>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='ChangeTokenTrade' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form6}
+											onFinish={changeTokenTrade}
+											initialValues={{ api: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='token' label={<FormattedMessage id='TokenTrade' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonTokenTrade' htmlType='submit'>
+														<FormattedMessage id='Change' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
 								</div>
 							</div>
 						</div>
