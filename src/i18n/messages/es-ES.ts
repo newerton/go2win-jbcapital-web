@@ -80,7 +80,7 @@ export default {
 		Enter: ' Iniciar sesión',
 		PrivacyPolicy: 'Política de Privacidad',
 		Contact: 'Contacto',
-		Token: 'Token',
+		Token: 'API Binary',
 		Symbol: 'Símbolo',
 		ForgotPassword: '¿Olvidaste tu contraseña?',
 		RegisterNow: ' Regístrate ahora',

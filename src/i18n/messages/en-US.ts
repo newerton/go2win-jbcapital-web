@@ -81,7 +81,7 @@ export default {
 		Enter: ' Log in',
 		PrivacyPolicy: 'Privacy Policy',
 		Contact: 'Contact',
-		Token: 'Token',
+		Token: 'API Binary',
 		Symbol: 'Symbol',
 		ForgotPassword: 'Forgot your password?',
 		RegisterNow: ' Register now',
