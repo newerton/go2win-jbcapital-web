@@ -160,7 +160,7 @@ const Exchanges: React.FC = () => {
 									<div className='card-body'>
 										<h4 className='card-title mb-4 font-size-20'>{exchangeSelected}</h4>
 										<Form form={form} layout='vertical' initialValues={{ token: exBinaryToken }}>
-											<Form.Item name='token' label={<FormattedMessage id='Token' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputToken' /> },]}>
+											<Form.Item name='token' label={<FormattedMessage id='TokenAPI' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputToken' /> },]}>
 												<Input />
 											</Form.Item>
 											<Form.Item className='mt-4'>

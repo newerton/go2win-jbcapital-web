@@ -80,7 +80,8 @@ export default {
 		Enter: ' Iniciar sesión',
 		PrivacyPolicy: 'Política de Privacidad',
 		Contact: 'Contacto',
-		Token: 'API Binary',
+		Token: 'Token',
+		TokenAPI: 'API Binary',
 		Symbol: 'Símbolo',
 		ForgotPassword: '¿Olvidaste tu contraseña?',
 		RegisterNow: ' Regístrate ahora',
@@ -226,5 +227,7 @@ export default {
 		TokenTrade: 'Token de Trade',
 		Change: 'Cambiar',
 		ExchangesSetupSuccess: 'API configurada correctamente',
+		TradeDigitOverIdx100: 'Operar en Digit Over - Idx100',
+		TradeDigitOverIdx100AllAcct: 'Operar en Digit Over para todas las cuentas - Idx100'
 	},
 }

@@ -81,7 +81,8 @@ export default {
 		Enter: ' Log in',
 		PrivacyPolicy: 'Privacy Policy',
 		Contact: 'Contact',
-		Token: 'API Binary',
+		Token: 'Token',
+		TokenAPI: 'API Binary',
 		Symbol: 'Symbol',
 		ForgotPassword: 'Forgot your password?',
 		RegisterNow: ' Register now',
@@ -227,5 +228,7 @@ export default {
 		TokenTrade: 'Token Trade',
 		Change: 'Change',
 		ExchangesSetupSuccess: 'Exchange API setup successfully',
+		TradeDigitOverIdx100: 'Trade in Digit Over - Idx100',
+		TradeDigitOverIdx100AllAcct: 'Trade in Digit Over For All Accounts - Idx100'
 	}
 }
