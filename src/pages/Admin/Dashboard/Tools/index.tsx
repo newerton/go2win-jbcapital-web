@@ -3,7 +3,7 @@ import FooterDashboard from '../../../../components/FooterDashboard'
 import { ws } from '../../../../functions/ws'
 import { ActionCreators } from 'jbcapital-common'
 import { Container } from '../../../../styles/modules/form'
-import { Button, Form, Input } from 'antd'
+import { Button, Form, Input, InputNumber } from 'antd'
 import { FormattedMessage } from 'react-intl'
 
 const AdminTools: React.FC = () => {
@@ -46,8 +46,8 @@ const AdminTools: React.FC = () => {
 		const row = (await form7.validateFields())
 		let apis: string[] = []
 		apis = row.tokenApis.split(';')
-		ws.send(ActionCreators.Admin.buyContract(row.amount, apis))
-		resetForms()
+		ws.send(ActionCreators.Admin.buyContract(row.amount, apis, row.qtd))
+		// resetForms()
 	}
 
 	const tradeForAllAccountsStake = async (): Promise<void> => {
@@ -63,6 +63,7 @@ const AdminTools: React.FC = () => {
 		form5.resetFields()
 		form6.resetFields()
 		form7.resetFields()
+		form8.resetFields()
 	}
 
 	const [form] = Form.useForm()
@@ -72,6 +73,7 @@ const AdminTools: React.FC = () => {
 	const [form5] = Form.useForm()
 	const [form6] = Form.useForm()
 	const [form7] = Form.useForm()
+	const [form8] = Form.useForm()
 
 	return (
 		<>
@@ -281,9 +283,12 @@ const AdminTools: React.FC = () => {
 											<Form.Item className='form-group' name='amount' label={<FormattedMessage id='Amount' />} rules={[{ required: true },]}>
 												<Input />
 											</Form.Item>
+											<Form.Item className='form-group' name='qtd' label={<FormattedMessage id='QtdCalls' />} rules={[{ required: true },]}>
+												<InputNumber />
+											</Form.Item>
 											<Form.Item>
 												<Container>
-													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonReleaseAnnuity' htmlType='submit'>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttontradeDigitOverIdx100' htmlType='submit'>
 														<FormattedMessage id='TradeDigitOverIdx100' />
 													</Button>
 												</Container>
@@ -302,12 +307,12 @@ const AdminTools: React.FC = () => {
 									<Container>
 										<Form
 											layout='vertical'
-											form={form7}
+											form={form8}
 											onFinish={tradeForAllAccountsStake}
 											requiredMark={false}>
 											<Form.Item>
 												<Container>
-													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonReleaseAnnuity' htmlType='submit'>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttontradeForAllAccountsStake' htmlType='submit'>
 														<FormattedMessage id='TradeDigitOverIdx100AllAcct' />
 													</Button>
 												</Container>
