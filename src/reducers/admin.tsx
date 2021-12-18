@@ -20,6 +20,12 @@ export const admin = (state: IAdminData | null = null, action: IAdminAction): an
 				usersBots: action.usersBots,
 			}
 		
+		case AdminActionTypes.BasicAdminData:
+			return {
+				...state,
+				basicData: action.basicData,
+			}
+		
 		case AdminActionTypes.Unload:
 			return null
 		

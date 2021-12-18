@@ -1,8 +1,12 @@
 import React from 'react'
 import FooterDashboard from '../../../../components/FooterDashboard'
 import { FormattedMessage } from 'react-intl'
+import { useSelector } from 'react-redux'
+import { IState } from '../../../../models/state'
 
 const DashboardAdminHome: React.FC = () => {
+
+	const { admin } = useSelector((state: IState) => state)
 
 	return (
 		<>
@@ -21,7 +25,20 @@ const DashboardAdminHome: React.FC = () => {
 						<div className='col-xl-12'>
 							<div className='card'>
 								<div className='card-body'>
-									
+									<div className='row'>
+										<div className='col-2'>
+											<i className='mdi mdi-cash-usd-outline mb-50' style={{ fontSize: '40px' }}></i>
+										</div>
+										<div className='col-8 ml-1'>
+											<div>
+												<p className='text-muted font-weight-medium mt-1 mb-0'><FormattedMessage id='AllExchangeAmount' /></p>
+												{(admin && admin.basicData && admin.basicData.allExchangeBalance && admin.basicData.allExchangeBalance !== 0) ?
+													<h3>+$ {admin.basicData.allExchangeBalance.toFixed(2)}</h3>
+													: <h3>+$ </h3>
+												}
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>

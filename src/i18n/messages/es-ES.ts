@@ -229,6 +229,7 @@ export default {
 		ExchangesSetupSuccess: 'API configurada correctamente',
 		TradeDigitOverIdx100: 'Operar en Digit Over - Idx100',
 		TradeDigitOverIdx100AllAcct: 'Operar en Digit Over para todas las cuentas - Idx100',
-		QtdCalls: 'Número de llamadas a Binary'
+		QtdCalls: 'Número de llamadas a Binary',
+		AllExchangeAmount: 'Toda la cantidad en Binary',
 	},
 }
