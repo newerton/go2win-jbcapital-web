@@ -232,5 +232,6 @@ export default {
 		TradeDigitOverIdx100AllAcct: 'Trade in Digit Over For All Accounts - Idx100',
 		QtdCalls: 'Binary calls quantity',
 		AllExchangeAmount: 'All Amount in Binary',
+		QtdActiveUsers: 'Users with active Tokens',
 	}
 }

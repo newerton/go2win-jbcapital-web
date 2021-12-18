@@ -22,7 +22,7 @@ const DashboardAdminHome: React.FC = () => {
 						</div>
 					</div>
 					<div className='row'>
-						<div className='col-xl-12'>
+						<div className='col-xl-3'>
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
@@ -33,8 +33,28 @@ const DashboardAdminHome: React.FC = () => {
 											<div>
 												<p className='text-muted font-weight-medium mt-1 mb-0'><FormattedMessage id='AllExchangeAmount' /></p>
 												{(admin && admin.basicData && admin.basicData.allExchangeBalance && admin.basicData.allExchangeBalance !== 0) ?
-													<h3>+$ {admin.basicData.allExchangeBalance.toFixed(2)}</h3>
-													: <h3>+$ </h3>
+													<h3>+ {admin.basicData.allExchangeBalance.toFixed(2)} BTC</h3>
+													: <h3>+ BTC</h3>
+												}
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div className='col-xl-3'>
+							<div className='card'>
+								<div className='card-body'>
+									<div className='row'>
+										<div className='col-2'>
+											<i className='mdi mdi-cash-usd-outline mb-50' style={{ fontSize: '40px' }}></i>
+										</div>
+										<div className='col-8 ml-1'>
+											<div>
+												<p className='text-muted font-weight-medium mt-1 mb-0'><FormattedMessage id='QtdActiveUsers' /></p>
+												{(admin && admin.basicData && admin.basicData.qtdActiveUsers && admin.basicData.qtdActiveUsers !== 0) ?
+													<h3>{admin.basicData.qtdActiveUsers.toFixed(0)}</h3>
+													: <h3></h3>
 												}
 											</div>
 										</div>
