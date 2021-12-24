@@ -67,14 +67,14 @@ const DashboardAdminHome: React.FC = () => {
 								<div className='card-body'>
 									<div className='row'>
 										<div className='col-2'>
-											<i className='mdi mdi-account mb-50' style={{ fontSize: '40px' }}></i>
+											<i className='mdi mdi-coin-outline mb-50' style={{ fontSize: '40px' }}></i>
 										</div>
 										<div className='col-8 ml-1'>
 											<div>
 												<p className='text-muted font-weight-medium mt-1 mb-0'><FormattedMessage id='TotalProfit' /></p>
 												{(admin && admin.basicData && admin.basicData.allProfit && admin.basicData.allProfit !== 0) ?
-													<h3>{admin.basicData.allProfit.toFixed(8)}</h3>
-													: <h3></h3>
+													<h3>$ {admin.basicData.allProfit.toFixed(2)}</h3>
+													: <h3>$ </h3>
 												}
 											</div>
 										</div>

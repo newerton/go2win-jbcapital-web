@@ -25,6 +25,13 @@ const Executions: React.FC = () => {
 				ordersWebArray.push(order)
 				order = new OrderWeb()
 			}
+			if (o.actionType === 'deposit') {
+				order.profit = o.profitUsd
+				order.transactionTime = o.transactionTime
+				order.sell.push(o)
+				ordersWebArray.push(order)
+				order = new OrderWeb()
+			}
 		}
 	}
 
