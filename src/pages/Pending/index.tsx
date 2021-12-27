@@ -19,9 +19,11 @@ const Pending: React.FC = () => {
 	let feeAmount = 0
 	let initAmount = 0
 	let totalAmount = 0
+	let checkNewUser = true
 	const qrCodeUrlBase = 'https://chart.googleapis.com/chart?chs=200x200&chld=M%7C0&cht=qr&chl='
 	let qrCodeUrl = ''
 	if (user && user.wallet && user.wallet.statement && user.wallet.statement.length > 0 && user.addressTRX) {
+		let checkAnnuity = false
 		for (const st of user.wallet.statement) {
 			if (!st.hash) {
 				initAmount = st.amount
@@ -30,6 +32,15 @@ const Pending: React.FC = () => {
 			if (st.type === 'Subscription Fee') {
 				feeAmount = st.amount * (-1)
 			}
+			if (st.type === 'Subscription Fee + Initial Deposit' && st.hash) {
+				checkAnnuity = true
+			}
+			if (st.type.includes('Profit Orders')) {
+				checkNewUser = false
+			}
+		}
+		if (checkAnnuity) {
+			feeAmount = 0
 		}
 		initAmount = initAmount - feeAmount
 		totalAmount = initAmount + feeAmount
@@ -64,6 +75,10 @@ const Pending: React.FC = () => {
 												<p className='mr-2 mt-1 text-center'><img src={Usdt} alt='Usdt' height='50' /></p>
 												<p className='mr-2 mt-1 text-center'><img src={qrCodeUrl} alt='QR Code' height='100' /></p>
 												<p className='mr-2 font-size-14 mt-2 text-center font-weight-bold'>{user.addressTRX}</p>
+												{user.wallet && !checkNewUser ?
+													<p className='mr-2 font-size-12 mt-1'><FormattedMessage id='ActualBalancePlatform' />{user.wallet.balance.toFixed(2)} USDT</p>
+													: <div></div>
+												}
 												<p><FormattedMessage id='Payment24Hours' /></p>
 											</div>
 											: <div className='mt-2'>

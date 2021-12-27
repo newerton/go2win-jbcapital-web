@@ -201,7 +201,7 @@ export default {
 		DefineBroker: 'Define Broker',
 		UndefineBroker: 'Remove Broker',
 		InitialDepositAndAnnuity: 'Initial Deposit and Annuity',
-		SendUSDTWalletInitial: 'To start operating, add credit to your bot by sending an amount according to your balance on the exchange, plus the annuity, to the wallet below through the TRC20 network',
+		SendUSDTWalletInitial: 'To start operating, add credit to your bot by sending an amount according to your balance on the exchange and details below, to the wallet below through the TRC20 network',
 		Payment24Hours: 'Your payment may take up to 24 hours to be confirmed. We will send you a confirmation email',
 		BotNameInitial: 'Name for your bot',
 		InitialDescription: '120 USDT Annuity: Access to all platform strategies and copy trade enabled. The best traders in the market are here',
@@ -233,5 +233,9 @@ export default {
 		QtdCalls: 'Binary calls quantity',
 		AllExchangeAmount: 'All Amount in Binary',
 		QtdActiveUsers: 'Users with active Tokens',
+		BlockUser: 'Block user access',
+		Block: 'Block',
+		Entry: 'Entries',
+		ActualBalancePlatform: 'Your current balance in plataform is: '
 	}
 }

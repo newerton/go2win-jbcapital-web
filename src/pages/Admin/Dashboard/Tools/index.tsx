@@ -3,7 +3,7 @@ import FooterDashboard from '../../../../components/FooterDashboard'
 import { ws } from '../../../../functions/ws'
 import { ActionCreators } from 'jbcapital-common'
 import { Container } from '../../../../styles/modules/form'
-import { Button, Form, Input, InputNumber } from 'antd'
+import { Button, Form, Input, InputNumber, Radio } from 'antd'
 import { FormattedMessage } from 'react-intl'
 
 const AdminTools: React.FC = () => {
@@ -11,6 +11,11 @@ const AdminTools: React.FC = () => {
 	const sendTempAccess = async (): Promise<void> => {
 		const row = (await form.validateFields())
 		ws.send(ActionCreators.Admin.temporaryAccess(row.email))
+		resetForms()
+	}
+	const sendBlockAccess = async (): Promise<void> => {
+		const row = (await form9.validateFields())
+		ws.send(ActionCreators.Admin.blockAccess(row.email))
 		resetForms()
 	}
 	const defineBroker = async (): Promise<void> => {
@@ -51,7 +56,8 @@ const AdminTools: React.FC = () => {
 	}
 
 	const tradeForAllAccountsStake = async (): Promise<void> => {
-		ws.send(ActionCreators.Admin.tradeForAllAccountsStake())
+		const row = (await form8.validateFields())
+		ws.send(ActionCreators.Admin.tradeForAllAccountsStake(row.entry))
 		resetForms()
 	}
 
@@ -64,6 +70,7 @@ const AdminTools: React.FC = () => {
 		form6.resetFields()
 		form7.resetFields()
 		form8.resetFields()
+		form9.resetFields()
 	}
 
 	const [form] = Form.useForm()
@@ -74,6 +81,7 @@ const AdminTools: React.FC = () => {
 	const [form6] = Form.useForm()
 	const [form7] = Form.useForm()
 	const [form8] = Form.useForm()
+	const [form9] = Form.useForm()
 
 	return (
 		<>
@@ -135,6 +143,34 @@ const AdminTools: React.FC = () => {
 												<Container>
 													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonTempAccess' htmlType='submit'>
 														<FormattedMessage id='Liberate' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='BlockUser' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form9}
+											onFinish={sendBlockAccess}
+											initialValues={{ email: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='email' label={<FormattedMessage id='Email' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonBlockAccess' htmlType='submit'>
+														<FormattedMessage id='Block' />
 													</Button>
 												</Container>
 											</Form.Item>
@@ -310,6 +346,12 @@ const AdminTools: React.FC = () => {
 											form={form8}
 											onFinish={tradeForAllAccountsStake}
 											requiredMark={false}>
+											<Form.Item className='radio-group' name='entry' label={<FormattedMessage id='Entry' />} rules={[{ required: true },]}>
+												<Radio.Group>
+													<Radio value='3'>3%</Radio>
+													<Radio value='5'>5%</Radio>
+												</Radio.Group>
+											</Form.Item>
 											<Form.Item>
 												<Container>
 													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttontradeForAllAccountsStake' htmlType='submit'>

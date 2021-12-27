@@ -150,7 +150,7 @@ const Profile: React.FC = () => {
 									</div>
 								</div>
 							</div>
-							{!user?.authEnabled ?
+							{/* {!user?.authEnabled ?
 								<div className='card'>
 									<div className='card-body'>
 										<div className='row'>
@@ -239,7 +239,7 @@ const Profile: React.FC = () => {
 										</div>
 									</div>
 								</div>
-							}
+							} */}
 						</div>
 					</div>
 					<div className='d-none d-block d-lg-none mt-5'>

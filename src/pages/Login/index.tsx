@@ -89,9 +89,9 @@ const Login: React.FC = () => {
 												<Form.Item style={{ margin: '0', marginBottom: '0.7rem' }} label={<FormattedMessage id='Password' />} name='password' rules={[{ required: true, message: <FormattedMessage id='ErrorPassword' /> },]}>
 													<Input.Password id='passInput' className='form-control' style={{ border: '1px solid #ced4da', borderRadius: '.25rem' }} />
 												</Form.Item>
-												<Form.Item style={{ margin: '0', marginBottom: '0.7rem' }} label={<FormattedMessage id='Token' />} name='token' >
+												{/* <Form.Item style={{ margin: '0', marginBottom: '0.7rem' }} label={<FormattedMessage id='Token' />} name='token' >
 													<Input className='form-control' style={{ border: '1px solid #ced4da', borderRadius: '.25rem' }} />
-												</Form.Item>
+												</Form.Item> */}
 												<Form.Item className='mt-4'>
 													<Button className='btn btn-dark btn-block waves-effect waves-light' id='buttonLogin' htmlType='submit'>
 														<FormattedMessage id='Enter' />

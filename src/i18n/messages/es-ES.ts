@@ -200,7 +200,7 @@ export default {
 		DefineBroker: 'Definir Broker',
 		UndefineBroker: 'Eliminar Broker',
 		InitialDepositAndAnnuity: 'Depósito Inicial y Anualidad',
-		SendUSDTWalletInitial: 'Envíe una cantidad, de acuerdo con su saldo en la exchange, más la anualidad, a la billetera a través de la red TRC20 para agregar crédito en su robot y comenzar a operar',
+		SendUSDTWalletInitial: 'Envíe una cantidad, de acuerdo con descripción a continuación, a la billetera a través de la red TRC20 para agregar crédito en su robot y comenzar a operar',
 		Payment24Hours: 'Su pago puede tardar hasta 24 horas en confirmarse. Le enviaremos un email de confirmación',
 		BotNameInitial: 'Nombre para tu bot',
 		InitialDescription: 'Anualidad de 120 USDT: acceso a todas las estrategias de la plataforma y habilitado el copy trade. Los mejores traders del mercado están aquí',
@@ -232,5 +232,9 @@ export default {
 		QtdCalls: 'Número de llamadas a Binary',
 		AllExchangeAmount: 'Toda la cantidad en Binary',
 		QtdActiveUsers: 'Usuarios con tokens activos',
+		BlockUser: 'Bloquear Acceso del Usuario',
+		Block: 'Bloquear',
+		Entry: 'Entradas',
+		ActualBalancePlatform: 'Tu saldo actual en la plataforma es: '
 	},
 }
