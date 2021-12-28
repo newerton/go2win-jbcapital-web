@@ -235,6 +235,7 @@ export default {
 		BlockUser: 'Bloquear acesso do usuário',
 		Block: 'Bloquear',
 		Entry: 'Entradas',
-		ActualBalancePlatform: 'Seu saldo atual na plataforma é de: '
+		ActualBalancePlatform: 'Seu saldo atual na plataforma é de: ',
+		BlockedNoCopyTrade: 'Devido a este bloqueio o seu copy trade foi desabilitado. Por favor, efetue o pagamento do valor total sugerido para voltar a habilitar o copy trade.', 
 	}
 }

@@ -32,7 +32,7 @@ const Pending: React.FC = () => {
 			if (st.type === 'Subscription Fee') {
 				feeAmount = st.amount * (-1)
 			}
-			if (st.type === 'Subscription Fee + Initial Deposit' && st.hash) {
+			if ((st.type === 'Subscription Fee + Initial Deposit' || st.type === 'Initial Deposit') && st.hash) {
 				checkAnnuity = true
 			}
 			if (st.type.includes('Profit Orders')) {
@@ -41,6 +41,9 @@ const Pending: React.FC = () => {
 		}
 		if (checkAnnuity) {
 			feeAmount = 0
+		}
+		if (initAmount === 0 && user.wallet.balance * (-1) > 0) {
+			initAmount = (user.wallet.balance * (-1)) + feeAmount
 		}
 		initAmount = initAmount - feeAmount
 		totalAmount = initAmount + feeAmount
@@ -76,7 +79,10 @@ const Pending: React.FC = () => {
 												<p className='mr-2 mt-1 text-center'><img src={qrCodeUrl} alt='QR Code' height='100' /></p>
 												<p className='mr-2 font-size-14 mt-2 text-center font-weight-bold'>{user.addressTRX}</p>
 												{user.wallet && !checkNewUser ?
-													<p className='mr-2 font-size-12 mt-1'><FormattedMessage id='ActualBalancePlatform' />{user.wallet.balance.toFixed(2)} USDT</p>
+													<div>
+														<p className='mr-2 font-size-12 mt-1'><FormattedMessage id='ActualBalancePlatform' />{user.wallet.balance.toFixed(2)} USDT</p>
+														<p className='mr-2 font-size-12 mt-1'><FormattedMessage id='BlockedNoCopyTrade' /></p>
+													</div>
 													: <div></div>
 												}
 												<p><FormattedMessage id='Payment24Hours' /></p>

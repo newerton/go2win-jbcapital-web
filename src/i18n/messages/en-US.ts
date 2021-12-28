@@ -236,6 +236,7 @@ export default {
 		BlockUser: 'Block user access',
 		Block: 'Block',
 		Entry: 'Entries',
-		ActualBalancePlatform: 'Your current balance in plataform is: '
+		ActualBalancePlatform: 'Your current balance in plataform is: ',
+		BlockedNoCopyTrade: 'Due to your account block, your copy trade is disabled. Please, make a payment according to total suggested amount to be able to enable copy trade again.', 
 	}
 }

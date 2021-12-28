@@ -30,7 +30,7 @@ const Login: React.FC = () => {
 				ActionCreators.User.login({
 					email,
 					password,
-					auth: token,
+					auth: '',
 				}),
 			)
 		} catch (e) {
