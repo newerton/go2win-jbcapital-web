@@ -237,5 +237,7 @@ export default {
 		Entry: 'Entradas',
 		ActualBalancePlatform: 'Seu saldo atual na plataforma é de: ',
 		BlockedNoCopyTrade: 'Devido a este bloqueio o seu copy trade foi desabilitado. Por favor, efetue o pagamento do valor total sugerido para voltar a habilitar o copy trade.', 
+		TotalWithdrawBinary: 'Total sacado da Binary',
+		WithdrawBinary: 'Saques Binary',
 	}
 }

@@ -238,5 +238,7 @@ export default {
 		Entry: 'Entries',
 		ActualBalancePlatform: 'Your current balance in plataform is: ',
 		BlockedNoCopyTrade: 'Due to your account block, your copy trade is disabled. Please, make a payment according to total suggested amount to be able to enable copy trade again.', 
+		TotalWithdrawBinary: 'Total withdraw from Binary',
+		WithdrawBinary: 'Withdraws Binary',
 	}
 }

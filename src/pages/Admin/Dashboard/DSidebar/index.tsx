@@ -58,6 +58,16 @@ const { user } = useSelector((state: IState) => state)
 							</li>
 							<li>
 								<a onClick={() => {
+									ws.send(ActionCreators.Admin.requestWithdrawBinary())
+									btnMenuRemove()
+									history.push('/admin/dashboard/withdrawbinary')
+								}} className=' waves-effect'>
+									<i className='mdi mdi-wallet-outline'></i>
+									<span><FormattedMessage id='WithdrawBinary' /></span>
+								</a>
+							</li>
+							<li>
+								<a onClick={() => {
 									ws.send(ActionCreators.Admin.requestUsers())
 									btnMenuRemove()
 									history.push('/admin/dashboard/brokers')

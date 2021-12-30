@@ -26,6 +26,12 @@ export const admin = (state: IAdminData | null = null, action: IAdminAction): an
 				basicData: action.basicData,
 			}
 		
+		case AdminActionTypes.ResponseWithdrawBinary:
+			return {
+				...state,
+				withdrawBinary: action.withdrawBinary,
+			}
+		
 		case AdminActionTypes.Unload:
 			return null
 		
