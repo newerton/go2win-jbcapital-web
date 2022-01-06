@@ -60,7 +60,7 @@
 		"date-fns": "^2.16.1",
 		"file-saver": "^2.0.2",
 		"formik": "^2.1.5",
-		"jbcapital-common": "file:../jbcapital-common/dist",
+		"jbcapital-common": "file:jbcapital-common.tgz",
 		"litepicker": "^2.0.11",
 		"moment": "^2.27.0",
 		"ncp": "^2.0.0",

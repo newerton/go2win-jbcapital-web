@@ -10,6 +10,7 @@ import Alerts from './Alerts'
 import AdminTools from './Tools'
 import BrokersAdmin from './Brokers'
 import WithdrawBinary from './WithdrawBinary'
+import JBbalance from './JBbalance'
 
 const AdminDashboard: React.FC = () => {
 	const user = useSelector((state: IState) => state.user)
@@ -34,6 +35,7 @@ const AdminDashboard: React.FC = () => {
 						<Route path='/admin/dashboard/tools' exact component={AdminTools} />
 						<Route path='/admin/dashboard/brokers' exact component={BrokersAdmin} />
 						<Route path='/admin/dashboard/withdrawbinary' exact component={WithdrawBinary} />
+						<Route path='/admin/dashboard/jbbalance' exact component={JBbalance} />
 					</Switch>
 				</div>
 			</div>

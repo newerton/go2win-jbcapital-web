@@ -68,6 +68,16 @@ const { user } = useSelector((state: IState) => state)
 							</li>
 							<li>
 								<a onClick={() => {
+									ws.send(ActionCreators.Admin.requestJbBalance())
+									btnMenuRemove()
+									history.push('/admin/dashboard/jbbalance')
+								}} className=' waves-effect'>
+									<i className='mdi mdi-wallet-outline'></i>
+									<span><FormattedMessage id='JBbalance' /></span>
+								</a>
+							</li>
+							<li>
+								<a onClick={() => {
 									ws.send(ActionCreators.Admin.requestUsers())
 									btnMenuRemove()
 									history.push('/admin/dashboard/brokers')

@@ -32,6 +32,12 @@ export const admin = (state: IAdminData | null = null, action: IAdminAction): an
 				withdrawBinary: action.withdrawBinary,
 			}
 		
+		case AdminActionTypes.ResponseJbBalance:
+			return {
+				...state,
+				jbBalance: action.jbBalance,
+			}
+		
 		case AdminActionTypes.Unload:
 			return null
 		
