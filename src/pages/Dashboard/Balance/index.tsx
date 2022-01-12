@@ -10,7 +10,11 @@ const Balance: React.FC = () => {
 
 	const balances = botData?.balances.filter(item => item.exchangeName !== 'TOTAL')
 	const balancesTotal = botData?.balances.filter(item => item.exchangeName === 'TOTAL')
-	const balanceBinary = botData?.balances.filter(item => item.exchangeName === 'binary')[0]
+	const balanceBinaryArray = botData?.balances.filter(item => item.exchangeName === 'binaryBTC')
+	let balanceBinary = null
+	if (balanceBinaryArray && balanceBinaryArray?.length > 0) {
+		balanceBinary = balanceBinaryArray[0]
+	}
 
 	return (
 		<>
@@ -86,7 +90,12 @@ const Balance: React.FC = () => {
 												<div className='card-body'>
 													<div className='col-12 text-center'>
 														<p className='text-muted font-weight-medium mt-1 mb-0'>
-															<FormattedMessage id='BalanceInBinaryUSD' /> {balanceBinary?.usd}
+															{balanceBinary ?
+																<div>
+																	< FormattedMessage id='BalanceInBinaryUSD' /> {balanceBinary?.usd}
+																</div>
+															: <div></div>
+															}
 														</p>
 													</div>
 												</div>

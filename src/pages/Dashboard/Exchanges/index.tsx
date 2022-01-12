@@ -1,5 +1,5 @@
 import { ActionCreators, IBotExchange } from 'jbcapital-common'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { FormattedMessage } from 'react-intl'
 import FooterDashboard from '../../../components/FooterDashboard'
@@ -17,24 +17,52 @@ const Exchanges: React.FC = () => {
 	const { user } = useSelector((state: IState) => state)
 
 	const [exchangeSelected, setExchangeSelected] = useState('')
-	const [binarySetup, setBinarySetup] = useState(() => {
+	const [binaryTokenSelected, setBinaryTokenSelected] = useState('')
+	const [binarySetupBTC, setBinarySetupBTC] = useState(() => {
 		if (user) {
 			for (const e of user.exchanges) {
-				if (e.name === 'binary') {
+				if (e.name === 'binaryBTC') {
 					return e.active
 				}
 			}
 		}
 		return false
 	})
+	const [binarySetupUSD, setBinarySetupUSD] = useState(() => {
+		if (user) {
+			for (const e of user.exchanges) {
+				if (e.name === 'binaryUSD') {
+					return e.active
+				}
+			}
+		}
+		return false
+	})
+
+	useEffect(() => {
+		form.resetFields()
+		if (user && user.exchanges) {
+			for (const ex of user.exchanges) {
+				if (ex.name === 'binaryBTC') {
+					setBinarySetupBTC(ex.active)
+				}
+				if (ex.name === 'binaryUSD') {
+					setBinarySetupUSD(ex.active)
+				}
+			}
+		}
+	}, [exchangeSelected, user])
 	
 	if (!user) {
 		return <Redirect to='/login' />
 	}
 
-	const exBinaryToken = user.exchanges.filter(item => item.name === 'binary')[0].token
-
 	const selectExchange = (exchangeName: string): void => {
+		for (const e of user.exchanges) {
+			if (e.name === exchangeName) {
+				setBinaryTokenSelected(e.token)
+			}
+		}
 		setExchangeSelected(exchangeName)
 	}
 
@@ -47,7 +75,6 @@ const Exchanges: React.FC = () => {
 				status = !e.active
 			}
 		}
-		setBinarySetup(status)
 		
 		const exchangeUpdated: Partial<IBotExchange> = {
 			name: exchangeName,
@@ -58,7 +85,7 @@ const Exchanges: React.FC = () => {
 
 	const onUpdate = (values: any) => {
 
-		if (values.token === exBinaryToken) {
+		if (values.token === binaryTokenSelected) {
 			toast.error('Insira um token válido', {
 				position: 'top-right',
 				autoClose: 5000,
@@ -159,7 +186,7 @@ const Exchanges: React.FC = () => {
 								<div className='card'>
 									<div className='card-body'>
 										<h4 className='card-title mb-4 font-size-20'>{exchangeSelected}</h4>
-										<Form form={form} layout='vertical' initialValues={{ token: exBinaryToken }}>
+										<Form form={form} layout='vertical' initialValues={{ token: binaryTokenSelected }}>
 											<Form.Item name='token' label={<FormattedMessage id='TokenAPI' />} rules={[{ required: true, message: <FormattedMessage id='PleaseInputToken' /> },]}>
 												<Input />
 											</Form.Item>
@@ -183,7 +210,7 @@ const Exchanges: React.FC = () => {
 							}
 						</div>
 					</div>
-					{binarySetup ?
+					{binarySetupBTC ?
 						<div className='row'>
 							<div className='col-12'>
 								<div className='card'>
@@ -192,7 +219,7 @@ const Exchanges: React.FC = () => {
 											<div className='col-12'>
 												<div className='text-center'>
 													<div className='mt-3 '>
-														<p className='text-body'><FormattedMessage id='ExchangesSetupSuccess' /></p>
+														<p className='text-body'><FormattedMessage id='ExchangesBTCSetupSuccess' /></p>
 													</div>
 												</div>
 											</div>
@@ -201,7 +228,28 @@ const Exchanges: React.FC = () => {
 								</div>
 							</div>
 						</div>
-					: <div></div>}
+						: <div></div>
+					}
+					{binarySetupUSD ?
+						<div className='row'>
+							<div className='col-12'>
+								<div className='card'>
+									<div className='card-body'>
+										<div className='row'>
+											<div className='col-12'>
+												<div className='text-center'>
+													<div className='mt-3 '>
+														<p className='text-body'><FormattedMessage id='ExchangesUSDSetupSuccess' /></p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						: <div></div>
+					}
 					<div className='d-none d-block d-lg-none mt-5'>
 						<div className='row'>
 							<div className='col'>

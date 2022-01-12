@@ -10,6 +10,7 @@ export const Logout: React.FC = () => {
 	dispatch(ActionCreators.User.unload())
 	dispatch(ActionCreators.Bot.unloadBotAllData())
 	dispatch(ActionCreators.Exchanges.unload())
+	dispatch(ActionCreators.Strategies.unload())
 	dispatch(ActionCreators.Alert.unload())
 	dispatch(ActionCreators.Admin.unload())
 	return <Redirect to='/admin' />

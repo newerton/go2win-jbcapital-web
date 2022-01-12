@@ -70,6 +70,10 @@ const Sidebar: React.FC = () => {
 									}}><FormattedMessage id='Exchanges' /></a></li>
 									<li><a onClick={() => {
 										btnMenuRemove()
+										history.push('/dashboard/strategies')
+									}}><FormattedMessage id='Strategies' /></a></li>
+									<li><a onClick={() => {
+										btnMenuRemove()
 										history.push('/dashboard/balance')
 									}}><FormattedMessage id='Balances' /></a></li>
 								</ul>

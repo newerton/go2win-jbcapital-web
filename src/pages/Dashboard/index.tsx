@@ -9,6 +9,7 @@ import Profit from './Profit'
 import DashboardHome from './DashboardHome'
 import Profile from './Profile'
 import Deposit from './Deposit'
+import Strategies from './Strategies'
 import { useSelector } from 'react-redux'
 import { IState } from '../../models/state'
 import { ActionCreators } from 'jbcapital-common'
@@ -33,6 +34,7 @@ const Dashboard: React.FC = () => {
 						<Route path='/dashboard' exact component={DashboardHome} />
 						<Route path='/dashboard/balance' component={Balance} />
 						<Route path='/dashboard/exchanges' component={Exchanges} />
+						<Route path='/dashboard/strategies' component={Strategies} />
 						<Route path='/dashboard/profit' component={Profit} />
 						<Route path='/dashboard/executions' component={Executions} />
 						<Route path='/dashboard/profile' component={Profile} />
