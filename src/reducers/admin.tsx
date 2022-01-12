@@ -38,6 +38,12 @@ export const admin = (state: IAdminData | null = null, action: IAdminAction): an
 				jbBalance: action.jbBalance,
 			}
 		
+		case AdminActionTypes.ResponseCustomerPayments:
+			return {
+				...state,
+				customerPayments: action.customerPayments,
+			}
+		
 		case AdminActionTypes.Unload:
 			return null
 		

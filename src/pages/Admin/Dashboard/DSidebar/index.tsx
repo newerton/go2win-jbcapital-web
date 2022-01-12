@@ -78,6 +78,16 @@ const { user } = useSelector((state: IState) => state)
 							</li>
 							<li>
 								<a onClick={() => {
+									ws.send(ActionCreators.Admin.requestCustomerPayments())
+									btnMenuRemove()
+									history.push('/admin/dashboard/customerpayments')
+								}} className=' waves-effect'>
+									<i className='mdi mdi-wallet-outline'></i>
+									<span><FormattedMessage id='CustomerPayments' /></span>
+								</a>
+							</li>
+							<li>
+								<a onClick={() => {
 									ws.send(ActionCreators.Admin.requestUsers())
 									btnMenuRemove()
 									history.push('/admin/dashboard/brokers')

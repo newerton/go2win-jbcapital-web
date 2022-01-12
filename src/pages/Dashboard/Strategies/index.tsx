@@ -1,5 +1,5 @@
 import { ActionCreators, IStrategy } from 'jbcapital-common'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { FormattedMessage } from 'react-intl'
 import FooterDashboard from '../../../components/FooterDashboard'
@@ -13,6 +13,9 @@ import { Redirect } from 'react-router'
 const Strategies: React.FC = () => {
 
 	const { user } = useSelector((state: IState) => state)
+
+	useEffect(() => {
+	}, [user])
 
 	if (!user) {
 		return <Redirect to='/login' />

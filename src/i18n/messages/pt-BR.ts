@@ -242,5 +242,6 @@ export default {
 		WithdrawBinary: 'Saques Binary',
 		JBbalance: 'Saldo na JB',
 		TotalJbBalance: 'Saldo total na JB',
+		CustomerPayments: 'Pagamentos realizados por clientes',
 	}
 }

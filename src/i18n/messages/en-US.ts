@@ -243,5 +243,6 @@ export default {
 		WithdrawBinary: 'Withdraws Binary',
 		JBbalance: 'JB Balance',
 		TotalJbBalance: 'Total balance in JB',
+		CustomerPayments: 'Customer Payments',
 	}
 }
