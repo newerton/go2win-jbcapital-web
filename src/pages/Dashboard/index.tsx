@@ -10,16 +10,18 @@ import DashboardHome from './DashboardHome'
 import Profile from './Profile'
 import Deposit from './Deposit'
 import Strategies from './Strategies'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { IState } from '../../models/state'
-import { ActionCreators } from 'jbcapital-common'
+import { ActionCreators, BotData } from 'jbcapital-common'
 import { ws } from '../../functions/ws'
 
 const Dashboard: React.FC = () => {
 
 	const { user, botData } = useSelector((state: IState) => state)
+	const dispatch = useDispatch()
 
 	if (user && !botData) {
+		dispatch(ActionCreators.Bot.listBotData(new BotData()))
 		ws.send(ActionCreators.Bot.getBotAllData(user.exchanges[0].botExchangeId))
 	}
 	

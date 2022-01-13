@@ -243,5 +243,10 @@ export default {
 		JBbalance: 'Saldo JB',
 		TotalJbBalance: 'Saldo total JB',
 		CustomerPayments: 'Pagos realizados por los clientes',
+		Last7Days: 'Últimos 7 días',
+		Last30Days: 'Últimos 30 días',
+		Last60Days: 'Últimos 60 días',
+		Last90Days: 'Últimos 90 días',
+		All: 'Todo',
 	},
 }

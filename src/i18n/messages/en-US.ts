@@ -244,5 +244,10 @@ export default {
 		JBbalance: 'JB Balance',
 		TotalJbBalance: 'Total balance in JB',
 		CustomerPayments: 'Customer Payments',
+		Last7Days: 'Last 7 days',
+		Last30Days: 'Last 30 days',
+		Last60Days: 'Last 60 days',
+		Last90Days: 'Last 90 days',
+		All: 'All',
 	}
 }

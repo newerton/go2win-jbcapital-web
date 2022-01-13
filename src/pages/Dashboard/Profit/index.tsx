@@ -1,5 +1,5 @@
-import React from 'react'
-import { Table } from 'antd'
+import React, { useEffect, useState } from 'react'
+import { Button, Table } from 'antd'
 import { useSelector } from 'react-redux'
 import { IState } from '../../../models/state'
 import Column from 'antd/lib/table/Column'
@@ -8,10 +8,27 @@ import FooterDashboard from '../../../components/FooterDashboard'
 import { round, timeSpan } from 'jbcapital-common'
 import { ChartLineProfit } from '../../../components/Charts'
 import { RowCharts, ColChart } from '../../../styles/layouts/balance'
+import { Container } from '../../../styles/modules/form'
 
 const Profit: React.FC = () => {
 
 	const { locale, botData } = useSelector((state: IState) => state)
+	const [profitTable, setProfitTable] = useState(botData?.profitBot.idx100)
+	const [total, setTotal] = useState(() => {
+		if (botData?.profitBot.idx100) {
+			return botData?.profitBot.idx100[botData?.profitBot.idx100?.length - 1].amount
+		}
+		return 0
+	})
+
+	useEffect(() => {
+		if (!profitTable) {
+			setProfitTable(botData?.profitBot.idx100)
+		}
+		if (botData?.profitBot.idx100) {
+			setTotal(botData?.profitBot.idx100[botData?.profitBot.idx100?.length - 1].amount)
+		}
+	}, [botData, profitTable])
 
 	const chartData = botData?.profitBot.idx100?.filter(item =>
 		item.date !== 'TOTAL' && (new Date(item.date)) >= new Date(Date.now() - timeSpan('20d')))
@@ -42,6 +59,21 @@ const Profit: React.FC = () => {
 		id: 'Daily Profit',
 		data: dataPL
 	})
+
+	const filterDate = async (filter: string) => {
+		if (filter && botData?.profitBot.idx100) {
+			const newFiltered = botData?.profitBot.idx100.filter(item => (new Date(item.date)) >= new Date(Date.now() - timeSpan(filter + 'd')))
+			let t = 0
+			for (const n of newFiltered) {
+				t += n.amount
+			}
+			setTotal(t)
+			setProfitTable(newFiltered)
+			return
+		}
+		setProfitTable(botData?.profitBot.idx100)
+		return
+	}
 	
 	return (
 		<>
@@ -74,13 +106,47 @@ const Profit: React.FC = () => {
 							<div className='card'>
 								<div className='card-body'>
 									<div className='row'>
+										<div className='col-xl-2 m-1'>
+											<Container>
+												<Button className='btn btn-secondary btn-block waves-effect waves-light' id='buttonLogin' htmlType='submit' onClick={() => filterDate('30')}>
+													<FormattedMessage id='Last30Days' />
+												</Button>
+											</Container>
+										</div>
+										<div className='col-xl-2 m-1'>
+											<Container>
+												<Button className='btn btn-secondary btn-block waves-effect waves-light' id='buttonLogin' htmlType='submit' onClick={() => filterDate('60')}>
+													<FormattedMessage id='Last60Days' />
+												</Button>
+											</Container>
+										</div>
+										<div className='col-xl-2 m-1'>
+											<Container>
+												<Button className='btn btn-secondary btn-block waves-effect waves-light' id='buttonLogin' htmlType='submit' onClick={() => filterDate('90')}>
+													<FormattedMessage id='Last90Days' />
+												</Button>
+											</Container>
+										</div>
+										<div className='col-xl-2 m-1'>
+											<Container>
+												<Button className='btn btn-secondary btn-block waves-effect waves-light' id='buttonLogin' htmlType='submit' onClick={() => filterDate('')}>
+													<FormattedMessage id='All' />
+												</Button>
+											</Container>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div className='card'>
+								<div className='card-body'>
+									<div className='row'>
 										<div className='col-12'>
 											<div className='card'>
 												<div className='card-body'>
 													<div className='timeline-count mt-2'>
 														<div className='row'>
 															<div className='table-responsive mt-0'>
-																<Table dataSource={botData?.profitBot.idx100}
+																<Table dataSource={profitTable}
 																	summary={() => {
 																		return (
 																			<>
@@ -88,7 +154,7 @@ const Profit: React.FC = () => {
 																					<Table.Summary.Cell index={0} className='font-weight-bold'><FormattedMessage id='Total' /></Table.Summary.Cell>
 																					{botData?.profitBot.idx100 ?
 																						<Table.Summary.Cell index={1} className='font-weight-bold'>
-																							{botData?.profitBot.idx100[botData?.profitBot.idx100.length - 1].amount.toFixed(2)}
+																							{total.toFixed(2)}
 																						</Table.Summary.Cell>
 																						: <div></div>}
 																				</Table.Summary.Row>
