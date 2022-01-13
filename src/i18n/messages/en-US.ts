@@ -229,8 +229,8 @@ export default {
 		Change: 'Change',
 		ExchangesBTCSetupSuccess: 'Exchange BTC API setup successfully',
 		ExchangesUSDSetupSuccess: 'Exchange USD API setup successfully',
-		TradeDigitOverIdx100: 'Trade in Digit Over - Idx100',
-		TradeDigitOverIdx100AllAcct: 'Trade in Digit Over For All Accounts - Idx100',
+		TradeDigitOverIdx100: 'Trade in Digit Over - Idx100 - BTC',
+		TradeDigitOverIdx100AllAcct: 'Trade in Digit Over For All Accounts - Idx100 - BTC',
 		QtdCalls: 'Binary calls quantity',
 		AllExchangeAmount: 'All Amount in Binary',
 		QtdActiveUsers: 'Users with active Tokens',
@@ -249,5 +249,6 @@ export default {
 		Last60Days: 'Last 60 days',
 		Last90Days: 'Last 90 days',
 		All: 'All',
+		TradeDigitOverIdx100USD: 'Trade in Digit Over - Idx100 - USD',
 	}
 }

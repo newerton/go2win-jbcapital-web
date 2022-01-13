@@ -61,6 +61,14 @@ const AdminTools: React.FC = () => {
 		resetForms()
 	}
 
+	const tradeDigitOverIdx100Usd = async (): Promise<void> => {
+		const row = (await form10.validateFields())
+		let apis: string[] = []
+		apis = row.tokenApis.split(';')
+		ws.send(ActionCreators.Admin.buyContractUsd(row.amount, apis, row.qtd))
+		// resetForms()
+	}
+
 	const resetForms = async (): Promise<void> => {
 		form.resetFields()
 		form2.resetFields()
@@ -71,6 +79,7 @@ const AdminTools: React.FC = () => {
 		form7.resetFields()
 		form8.resetFields()
 		form9.resetFields()
+		form10.resetFields()
 	}
 
 	const [form] = Form.useForm()
@@ -82,6 +91,7 @@ const AdminTools: React.FC = () => {
 	const [form7] = Form.useForm()
 	const [form8] = Form.useForm()
 	const [form9] = Form.useForm()
+	const [form10] = Form.useForm()
 
 	return (
 		<>
@@ -311,7 +321,6 @@ const AdminTools: React.FC = () => {
 											layout='vertical'
 											form={form7}
 											onFinish={tradeDigitOverIdx100}
-											initialValues={{ email: '' }}
 											requiredMark={false}>
 											<Form.Item className='form-group' name='tokenApis' label={<FormattedMessage id='TokenApi' />} rules={[{ required: true },]}>
 												<Input />
@@ -356,6 +365,39 @@ const AdminTools: React.FC = () => {
 												<Container>
 													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttontradeForAllAccountsStake' htmlType='submit'>
 														<FormattedMessage id='TradeDigitOverIdx100AllAcct' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='TradeDigitOverIdx100USD' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form10}
+											onFinish={tradeDigitOverIdx100Usd}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='tokenApis' label={<FormattedMessage id='TokenApi' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item className='form-group' name='amount' label={<FormattedMessage id='Amount' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item className='form-group' name='qtd' label={<FormattedMessage id='QtdCalls' />} rules={[{ required: true },]}>
+												<InputNumber />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttontradeDigitOverIdx100USD' htmlType='submit'>
+														<FormattedMessage id='TradeDigitOverIdx100USD' />
 													</Button>
 												</Container>
 											</Form.Item>

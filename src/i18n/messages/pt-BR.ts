@@ -228,8 +228,8 @@ export default {
 		Change: 'Alterar',
 		ExchangesBTCSetupSuccess: 'API BTC configurada com sucesso',
 		ExchangesUSDSetupSuccess: 'API USD configurada com sucesso',
-		TradeDigitOverIdx100: 'Operar em dígito acima - Idx100',
-		TradeDigitOverIdx100AllAcct: 'Operar em dígito acima para todas as contas - Idx100',
+		TradeDigitOverIdx100: 'Operar em dígito acima - Idx100 - BTC',
+		TradeDigitOverIdx100AllAcct: 'Operar em dígito acima para todas as contas - Idx100 - BTC',
 		QtdCalls: 'Quantidade chamadas à Binary',
 		AllExchangeAmount: 'Total de saldos na Binary',
 		QtdActiveUsers: 'Quantidade de usuários com Token ativo',
@@ -248,5 +248,6 @@ export default {
 		Last60Days: 'Últimos 60 dias',
 		Last90Days: 'Últimos 90 dias',
 		All: 'Todos',
+		TradeDigitOverIdx100USD: 'Operar em dígito acima - Idx100 - USD',
 	}
 }
