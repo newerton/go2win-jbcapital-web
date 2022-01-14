@@ -58,7 +58,6 @@ const AdminTools: React.FC = () => {
 	const tradeForAllAccountsStake = async (): Promise<void> => {
 		const row = (await form8.validateFields())
 		ws.send(ActionCreators.Admin.tradeForAllAccountsStake(row.entry))
-		resetForms()
 	}
 
 	const tradeDigitOverIdx100Usd = async (): Promise<void> => {

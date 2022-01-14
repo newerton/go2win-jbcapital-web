@@ -37,7 +37,8 @@ const JBbalance: React.FC = () => {
 																<Table dataSource={admin?.jbBalance}>
 																	<Column title={<FormattedMessage id='Name' />} dataIndex='name' key='name' />
 																	<Column title={<FormattedMessage id='Email' />} dataIndex='email' key='email' />
-																	<Column title={<FormattedMessage id='TotalJbBalance' />} dataIndex='jbBalance' key='jbBalance' />
+																	<Column title={<FormattedMessage id='TotalJbBalance' />} dataIndex='jbBalance' key='jbBalance'
+																	render={(text, record: any) => (record.jbBalance.tofixed(2))} />
 																</Table>
 															</div>
 														</div>
