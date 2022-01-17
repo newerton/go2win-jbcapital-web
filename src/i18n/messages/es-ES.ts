@@ -249,5 +249,6 @@ export default {
 		Last90Days: 'Últimos 90 días',
 		All: 'Todo',
 		TradeDigitOverIdx100USD: 'Operar en Digit Over - Idx100 - USD',
+		ChangeTokenTradeUsd: 'Cambiar USD Token Trade',
 	},
 }

@@ -68,6 +68,12 @@ const AdminTools: React.FC = () => {
 		// resetForms()
 	}
 
+	const changeUsdTokenTrade = async (): Promise<void> => {
+		const row = (await form11.validateFields())
+		ws.send(ActionCreators.Admin.changeUsdTokenTrade(row.token))
+		resetForms()
+	}
+
 	const resetForms = async (): Promise<void> => {
 		form.resetFields()
 		form2.resetFields()
@@ -79,6 +85,7 @@ const AdminTools: React.FC = () => {
 		form8.resetFields()
 		form9.resetFields()
 		form10.resetFields()
+		form11.resetFields()
 	}
 
 	const [form] = Form.useForm()
@@ -91,6 +98,7 @@ const AdminTools: React.FC = () => {
 	const [form8] = Form.useForm()
 	const [form9] = Form.useForm()
 	const [form10] = Form.useForm()
+	const [form11] = Form.useForm()
 
 	return (
 		<>
@@ -115,7 +123,7 @@ const AdminTools: React.FC = () => {
 											layout='vertical'
 											form={form6}
 											onFinish={changeTokenTrade}
-											initialValues={{ api: '' }}
+											initialValues={{ token: '' }}
 											requiredMark={false}>
 											<Form.Item className='form-group' name='token' label={<FormattedMessage id='TokenTrade' />} rules={[{ required: true },]}>
 												<Input />
@@ -258,7 +266,6 @@ const AdminTools: React.FC = () => {
 											layout='vertical'
 											form={form4}
 											onFinish={processBrokerWithdraw}
-											initialValues={{ email: '' }}
 											requiredMark={false}>
 											<Form.Item className='form-group' name='paymentId' label='Payment Id' rules={[{ required: true },]}>
 												<Input />
@@ -364,6 +371,34 @@ const AdminTools: React.FC = () => {
 												<Container>
 													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttontradeForAllAccountsStake' htmlType='submit'>
 														<FormattedMessage id='TradeDigitOverIdx100AllAcct' />
+													</Button>
+												</Container>
+											</Form.Item>
+										</Form>
+									</Container>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div className='row'>
+						<div className='col-md-12 col-xl-12'>
+							<div className='card'>
+								<div className='card-body'>
+									<h2><FormattedMessage id='ChangeTokenTradeUsd' /></h2>
+									<Container>
+										<Form
+											layout='vertical'
+											form={form11}
+											onFinish={changeUsdTokenTrade}
+											initialValues={{ token: '' }}
+											requiredMark={false}>
+											<Form.Item className='form-group' name='token' label={<FormattedMessage id='TokenTrade' />} rules={[{ required: true },]}>
+												<Input />
+											</Form.Item>
+											<Form.Item>
+												<Container>
+													<Button className='btn btn-danger btn-block waves-effect mt-2 waves-light' id='buttonUsdTokenTrade' htmlType='submit'>
+														<FormattedMessage id='Change' />
 													</Button>
 												</Container>
 											</Form.Item>
