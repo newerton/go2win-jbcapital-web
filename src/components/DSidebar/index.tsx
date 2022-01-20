@@ -100,6 +100,15 @@ const Sidebar: React.FC = () => {
 							<li>
 								<a onClick={() => {
 									btnMenuRemove()
+									history.push('/dashboard/invite')
+								}} className=' waves-effect'>
+									<i className='mdi mdi-account-plus'></i>
+									<span><FormattedMessage id='Invite' /></span>
+								</a>
+							</li>
+							<li>
+								<a onClick={() => {
+									btnMenuRemove()
 									history.push('/logout')
 								}} className=' waves-effect'>
 									<i className='bx bx-power-off'></i>

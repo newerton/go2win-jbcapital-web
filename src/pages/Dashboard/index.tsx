@@ -10,6 +10,7 @@ import DashboardHome from './DashboardHome'
 import Profile from './Profile'
 import Deposit from './Deposit'
 import Strategies from './Strategies'
+import Invite from './Invite'
 import { useSelector, useDispatch } from 'react-redux'
 import { IState } from '../../models/state'
 import { ActionCreators, BotData } from 'jbcapital-common'
@@ -41,6 +42,7 @@ const Dashboard: React.FC = () => {
 						<Route path='/dashboard/executions' component={Executions} />
 						<Route path='/dashboard/profile' component={Profile} />
 						<Route path='/dashboard/deposit' component={Deposit} />
+						<Route path='/dashboard/invite' component={Invite} />
 					</Switch>
 				</div>
 			</div>

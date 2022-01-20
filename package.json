@@ -11,7 +11,7 @@
 		"cp-tgz": "ncp ../jbcapital-common/jbcapital-common.tgz ./jbcapital-common.tgz",
 		"tgz": "npm i jbcapital-common.tgz",
 		"clean": "rimraf ./build/*",
-		"cp-prd": "scp -i ~/prod-apps.pem -r ./build/* ubuntu@ec2-52-213-188-159.eu-west-1.compute.amazonaws.com:~/projects/jbcapital-web/",
+		"cp-prd": "scp -i ~/canadaKeys.pem -r ./build/* ubuntu@ec2-3-98-5-237.ca-central-1.compute.amazonaws.com:~/projects/jbcapital-web/",
 		"deploy-prd": "npm run clean && npm run cp-tgz && npm run tgz && npm run build && npm run cp-prd && npm run common"
 	},
 	"proxy": "http://localhost:8000",
