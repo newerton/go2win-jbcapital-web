@@ -1,4 +1,4 @@
-import { ActionCreators, IBotExchange } from 'jbcapital-common'
+import { ActionCreators, IBotExchange, sleep } from 'jbcapital-common'
 import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { FormattedMessage } from 'react-intl'
@@ -83,7 +83,10 @@ const Exchanges: React.FC = () => {
 		ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
 	}
 
-	const onUpdate = (values: any) => {
+	const onUpdate = async (values: any) => {
+
+		const upButton = document.getElementById('buttonUpdateExchange') as HTMLButtonElement
+		upButton.disabled = true
 
 		if (values.token === binaryTokenSelected) {
 			toast.error('Insira um token válido', {
@@ -103,6 +106,10 @@ const Exchanges: React.FC = () => {
 			token: values.token,
 		}
 		ws.send(ActionCreators.Bot.updateExchange(exchangeUpdated))
+		setBinaryTokenSelected(values.token)
+
+		await sleep('5s')
+		upButton.disabled = false
 	}
 
 	const [form] = Form.useForm()
@@ -192,10 +199,9 @@ const Exchanges: React.FC = () => {
 											</Form.Item>
 											<Form.Item className='mt-4'>
 												<Container>
-													<Button className='btn btn-dark btn-block waves-effect waves-light' id='buttonRegister'
+													<Button className='btn btn-dark btn-block waves-effect waves-light' id='buttonUpdateExchange'
 														onClick={() => {
 															form.validateFields().then(values => {
-																form.resetFields()
 																onUpdate(values)
 															})
 														}}>
