@@ -1,5 +1,5 @@
 import React from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { IState } from '../../../../models/state'
 import { useHistory } from 'react-router-dom'
 import { ActionCreators } from 'jbcapital-common'
@@ -8,7 +8,9 @@ import { FormattedMessage } from 'react-intl'
 
 const Sidebar: React.FC = () => {
 
-const { user } = useSelector((state: IState) => state)
+	const { user } = useSelector((state: IState) => state)
+	
+	const dispatch = useDispatch()
 
 	const history = useHistory()
 
@@ -68,6 +70,7 @@ const { user } = useSelector((state: IState) => state)
 							</li>
 							<li>
 								<a onClick={() => {
+									dispatch(ActionCreators.Admin.responseJbBalance([]))
 									ws.send(ActionCreators.Admin.requestJbBalance())
 									btnMenuRemove()
 									history.push('/admin/dashboard/jbbalance')

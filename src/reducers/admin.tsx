@@ -33,6 +33,28 @@ export const admin = (state: IAdminData | null = null, action: IAdminAction): an
 			}
 		
 		case AdminActionTypes.ResponseJbBalance:
+			if (action.jbBalance.length === 0) {
+				return {
+					...state,
+					jbBalance: action.jbBalance,
+				}
+			}
+			if (action.jbBalance.length === 1) {
+				const newJbBalance = state ? [...state.jbBalance, ...action.jbBalance] : [...action.jbBalance]
+				newJbBalance.sort((a, b) => {
+					if (a.jbBalance! < b.jbBalance!) {
+						return 1
+					}
+					if (a.jbBalance! === b.jbBalance!) {
+						return 0
+					}
+					return -1
+				})
+				return {
+					...state,
+					jbBalance: newJbBalance
+				}
+			}
 			return {
 				...state,
 				jbBalance: action.jbBalance,
