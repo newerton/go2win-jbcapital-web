@@ -23,7 +23,11 @@ const Dashboard: React.FC = () => {
 
 	if (user && !botData) {
 		dispatch(ActionCreators.Bot.listBotData(new BotData()))
-		ws.send(ActionCreators.Bot.getBotAllData(user.exchanges[0].botExchangeId))
+		for (const bot of user.exchanges) {
+			if (bot.name === 'binaryBTC') {
+				ws.send(ActionCreators.Bot.getBotAllData(bot.botExchangeId))
+			}
+		}
 	}
 	
 	return (
